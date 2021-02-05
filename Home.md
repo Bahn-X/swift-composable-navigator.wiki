@@ -13,7 +13,7 @@
   - [Navigator.Datasource](./Navigator_Datasource):
     Observable Object exposing routing path changes
   - [NavigatorKey](./NavigatorKey):
-    EnvironmentKey identifying the navigator allowing routing path mutations
+    EnvironmentKey identifying the `Navigator` allowing routing path mutations
   - [TreatSheetDismissAsAppearInPresenterKey](./TreatSheetDismissAsAppearInPresenterKey):
     EnvironmentKey used to pass down treatSheetDismissAsAppearInPresenter down the view hierarchy
   - [EitherAB](./EitherAB):
@@ -42,13 +42,14 @@
     Namespace enum for all available PathBuilders
   - [Root](./Root):
     Root View of any ComposableNavigator driven application
-  - [AnyScreen](./AnyScreen)
+  - [AnyScreen](./AnyScreen):
+    Type-erased representation of `Screen` objects
   - [IdentifiedScreen](./IdentifiedScreen):
-    An identified representation of a screen in a routing path
+    An identified representation of a `Screen` in a routing path
   - [ParentScreenID](./ParentScreenID):
-    EnvironmentKey identifying the screen ID of the screen preceding the screen the view is embedded in
+    EnvironmentKey identifying the `ScreenID` of the screen preceding the screen the view is embedded in
   - [CurrentScreenID](./CurrentScreenID):
-    EnvironmentKey identifying the screen ID of the screen the view is embedded in
+    EnvironmentKey identifying the `ScreenID` of the screen the view is embedded in
   - [ScreenPresentationStyle](./ScreenPresentationStyle):
     Defines how a screen is presented
 

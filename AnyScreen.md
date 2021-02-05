@@ -1,5 +1,7 @@
 # AnyScreen
 
+Type-erased representation of `Screen` objects
+
 ``` swift
 public struct AnyScreen: Hashable
 ```

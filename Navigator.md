@@ -38,13 +38,13 @@ let stub
 
 ### `go(to:on:)`
 
-Append a screen after a  given screen ID.
+Append a screen after a  given `ScreenID`.
 
 ``` swift
 public func go<S: Screen>(to screen: S, on id: ScreenID)
 ```
 
-`go(to:, on:)` appends the given screen after the screen associated with the passed screen ID. If you call `go(to:, on:)` for a screen ID that is not associated with the last screen in the current routing path, the routing path after the screen ID is replaced with `[screen]` and therefore cut off.
+`go(to:, on:)` appends the given screen after the screen associated with the passed `ScreenID`. If you call `go(to:, on:)` for a `ScreenID` that is not associated with the last screen in the current routing path, the routing path after the `ScreenID` is replaced with `[screen]` and therefore cut off.
 
 #### Example
 
@@ -59,17 +59,17 @@ navigator.go(to: C(), on: 1)
 #### Parameters
 
   - screen: Destination
-  - id: Screen ID used to identify where the destination should be appended
+  - id: `ScreenID` used to identify where the destination should be appended
 
 ### `go(to:on:)`
 
-Replace the path  after a given screen ID with the passed path.
+Replace the path  after a given `ScreenID` with the passed path.
 
 ``` swift
 public func go(to path: [AnyScreen], on id: ScreenID)
 ```
 
-`go(to:, on:)` appends the given path after the screen associated with the passed screen ID. If you call `go(to:, on:)` for a screen ID that is not associated with the last screen in the current routing path, the routing path after the screen ID is replaced with `path` and potentially cut off.
+`go(to:, on:)` appends the given path after the screen associated with the passed `ScreenID`. If you call `go(to:, on:)` for a `ScreenID` that is not associated with the last screen in the current routing path, the routing path after the `ScreenID` is replaced with `path` and potentially cut off.
 
 #### Example
 
@@ -89,7 +89,7 @@ navigator.go(
 #### Parameters
 
   - path: New path after `id`
-  - id: Screen ID used to identify where the destination should be appended
+  - id: `ScreenID` used to identify where the destination should be appended
 
 ### `goBack(to:)`
 
@@ -99,7 +99,7 @@ Go back to the last occurence of the screen instance in the routing path.
 public func goBack<S: Screen>(to screen: S)
 ```
 
-The function appends the given screen after the screen associated with the passed screen ID. If you call `go(to:, on:)` for a screen ID that is not associated with the last screen in the current routing path, the routing path after the screen ID is replaced with `[screen]` and therefore cut off.
+The function appends the given screen after the screen associated with the passed `ScreenID`. If you call `go(to:, on:)` for a `ScreenID` that is not associated with the last screen in the current routing path, the routing path after the `ScreenID` is replaced with `[screen]` and therefore cut off.
 
 #### Example
 

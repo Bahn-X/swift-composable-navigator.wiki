@@ -1,6 +1,6 @@
 # NavigatorKey
 
-EnvironmentKey identifying the navigator allowing routing path mutations
+EnvironmentKey identifying the `Navigator` allowing routing path mutations
 
 ``` swift
 public enum NavigatorKey

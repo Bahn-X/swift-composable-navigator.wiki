@@ -29,7 +29,7 @@ convenience init<S: Screen>(root: S, screenID: @escaping () -> ScreenID = Screen
 #### Parameters
 
   - root: The application's root screen
-  - screenID: Closure used to initialise screen ids for new routing path elements
+  - screenID: Closure used to initialise `ScreenID`s for new routing path elements
 
 ### `init(path:screenID:)`
 
@@ -42,7 +42,7 @@ convenience init(path: [AnyScreen], screenID: @escaping () -> ScreenID = ScreenI
 #### Parameters
 
   - path: The routing path built on Root view appear
-  - screenID: Closure used to initialise screen ids for new routing path elements
+  - screenID: Closure used to initialise `ScreenID`s for new routing path elements
 
 ## Properties
 

@@ -1,6 +1,6 @@
 # ParentScreenID
 
-EnvironmentKey identifying the screen ID of the screen preceding the screen the view is embedded in
+EnvironmentKey identifying the `ScreenID` of the screen preceding the screen the view is embedded in
 
 ``` swift
 public enum ParentScreenID
@@ -14,7 +14,7 @@ public enum ParentScreenID
 
 ### `defaultValue`
 
-The screen ID of the screen preceding the screen the view is embedded in
+The `ScreenID` of the screen preceding the screen the view is embedded in
 
 ``` swift
 let defaultValue: ScreenID? = nil

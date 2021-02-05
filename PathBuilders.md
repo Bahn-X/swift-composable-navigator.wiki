@@ -10,7 +10,7 @@ public enum PathBuilders
 
 ### `empty`
 
-The empty path builder does not build any screen and just returns nil for all screens.
+The empty `PathBuilder` does not build any screen and just returns nil for all screens.
 
 ``` swift
 var empty: _PathBuilder<Never>
@@ -37,9 +37,9 @@ static func anyOf<A, B, ABuilder: PathBuilder, BBuilder: PathBuilder>(_ a: ABuil
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf path builder allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf path builder as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf path builders as "any of the listed path builder builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
 
 ``` 
           -- Settings
@@ -47,19 +47,19 @@ Read AnyOf path builders as "any of the listed path builder builds the path". Gi
           -- Detail
 ```
 
-Keep in mind, that the order of the listed path builders matters. The first path builders that can handle the path will build it.
+Keep in mind, that the order of the listed `PathBuilder`s matters. The first `PathBuilder`s that can handle the path will build it.
 
-⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf path builders if a screen can be followed up by more than ten screens ⚠️
+⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf `PathBuilder`s if a screen can be followed up by more than ten screens ⚠️
 
 ``` swift
  .screen(
    //  ...
      nesting: .anyOf(
        .anyOf(
-       // ... up to 10 pathBuilders here
+       // ... up to 10 `PathBuilder`s here
        ),
        .anyOf(
-       // ... the other path builders
+       // ... the other `PathBuilder`s
        )
      )
  )
@@ -83,9 +83,9 @@ static func anyOf<A, B, C, ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilde
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf path builder allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf path builder as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf path builders as "any of the listed path builder builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
 
 ``` 
           -- Settings
@@ -93,19 +93,19 @@ Read AnyOf path builders as "any of the listed path builder builds the path". Gi
           -- Detail
 ```
 
-Keep in mind, that the order of the listed path builders matters. The first path builders that can handle the path will build it.
+Keep in mind, that the order of the listed `PathBuilder`s matters. The first `PathBuilder`s that can handle the path will build it.
 
-⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf path builders if a screen can be followed up by more than ten screens ⚠️
+⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf `PathBuilder`s if a screen can be followed up by more than ten screens ⚠️
 
 ``` swift
  .screen(
    //  ...
      nesting: .anyOf(
        .anyOf(
-       // ... up to 10 pathBuilders here
+       // ... up to 10 `PathBuilder`s here
        ),
        .anyOf(
-       // ... the other path builders
+       // ... the other `PathBuilder`s
        )
      )
  )
@@ -129,9 +129,9 @@ static func anyOf<A, B, C, D, ABuilder: PathBuilder, BBuilder: PathBuilder, CBui
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf path builder allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf path builder as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf path builders as "any of the listed path builder builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
 
 ``` 
           -- Settings
@@ -139,19 +139,19 @@ Read AnyOf path builders as "any of the listed path builder builds the path". Gi
           -- Detail
 ```
 
-Keep in mind, that the order of the listed path builders matters. The first path builders that can handle the path will build it.
+Keep in mind, that the order of the listed `PathBuilder`s matters. The first `PathBuilder`s that can handle the path will build it.
 
-⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf path builders if a screen can be followed up by more than ten screens ⚠️
+⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf `PathBuilder`s if a screen can be followed up by more than ten screens ⚠️
 
 ``` swift
  .screen(
    //  ...
      nesting: .anyOf(
        .anyOf(
-       // ... up to 10 pathBuilders here
+       // ... up to 10 `PathBuilder`s here
        ),
        .anyOf(
-       // ... the other path builders
+       // ... the other `PathBuilder`s
        )
      )
  )
@@ -175,9 +175,9 @@ static func anyOf<A, B, C, D, E, ABuilder: PathBuilder, BBuilder: PathBuilder, C
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf path builder allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf path builder as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf path builders as "any of the listed path builder builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
 
 ``` 
           -- Settings
@@ -185,19 +185,19 @@ Read AnyOf path builders as "any of the listed path builder builds the path". Gi
           -- Detail
 ```
 
-Keep in mind, that the order of the listed path builders matters. The first path builders that can handle the path will build it.
+Keep in mind, that the order of the listed `PathBuilder`s matters. The first `PathBuilder`s that can handle the path will build it.
 
-⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf path builders if a screen can be followed up by more than ten screens ⚠️
+⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf `PathBuilder`s if a screen can be followed up by more than ten screens ⚠️
 
 ``` swift
  .screen(
    //  ...
      nesting: .anyOf(
        .anyOf(
-       // ... up to 10 pathBuilders here
+       // ... up to 10 `PathBuilder`s here
        ),
        .anyOf(
-       // ... the other path builders
+       // ... the other `PathBuilder`s
        )
      )
  )
@@ -221,9 +221,9 @@ static func anyOf<A, B, C, D, E, F, ABuilder: PathBuilder, BBuilder: PathBuilder
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf path builder allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf path builder as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf path builders as "any of the listed path builder builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
 
 ``` 
           -- Settings
@@ -231,19 +231,19 @@ Read AnyOf path builders as "any of the listed path builder builds the path". Gi
           -- Detail
 ```
 
-Keep in mind, that the order of the listed path builders matters. The first path builders that can handle the path will build it.
+Keep in mind, that the order of the listed `PathBuilder`s matters. The first `PathBuilder`s that can handle the path will build it.
 
-⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf path builders if a screen can be followed up by more than ten screens ⚠️
+⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf `PathBuilder`s if a screen can be followed up by more than ten screens ⚠️
 
 ``` swift
  .screen(
    //  ...
      nesting: .anyOf(
        .anyOf(
-       // ... up to 10 pathBuilders here
+       // ... up to 10 `PathBuilder`s here
        ),
        .anyOf(
-       // ... the other path builders
+       // ... the other `PathBuilder`s
        )
      )
  )
@@ -267,9 +267,9 @@ static func anyOf<A, B, C, D, E, F, G, ABuilder: PathBuilder, BBuilder: PathBuil
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf path builder allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf path builder as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf path builders as "any of the listed path builder builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
 
 ``` 
           -- Settings
@@ -277,19 +277,19 @@ Read AnyOf path builders as "any of the listed path builder builds the path". Gi
           -- Detail
 ```
 
-Keep in mind, that the order of the listed path builders matters. The first path builders that can handle the path will build it.
+Keep in mind, that the order of the listed `PathBuilder`s matters. The first `PathBuilder`s that can handle the path will build it.
 
-⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf path builders if a screen can be followed up by more than ten screens ⚠️
+⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf `PathBuilder`s if a screen can be followed up by more than ten screens ⚠️
 
 ``` swift
  .screen(
    //  ...
      nesting: .anyOf(
        .anyOf(
-       // ... up to 10 pathBuilders here
+       // ... up to 10 `PathBuilder`s here
        ),
        .anyOf(
-       // ... the other path builders
+       // ... the other `PathBuilder`s
        )
      )
  )
@@ -313,9 +313,9 @@ static func anyOf<A, B, C, D, E, F, G, H, ABuilder: PathBuilder, BBuilder: PathB
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf path builder allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf path builder as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf path builders as "any of the listed path builder builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
 
 ``` 
           -- Settings
@@ -323,19 +323,19 @@ Read AnyOf path builders as "any of the listed path builder builds the path". Gi
           -- Detail
 ```
 
-Keep in mind, that the order of the listed path builders matters. The first path builders that can handle the path will build it.
+Keep in mind, that the order of the listed `PathBuilder`s matters. The first `PathBuilder`s that can handle the path will build it.
 
-⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf path builders if a screen can be followed up by more than ten screens ⚠️
+⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf `PathBuilder`s if a screen can be followed up by more than ten screens ⚠️
 
 ``` swift
  .screen(
    //  ...
      nesting: .anyOf(
        .anyOf(
-       // ... up to 10 pathBuilders here
+       // ... up to 10 `PathBuilder`s here
        ),
        .anyOf(
-       // ... the other path builders
+       // ... the other `PathBuilder`s
        )
      )
  )
@@ -359,9 +359,9 @@ static func anyOf<A, B, C, D, E, F, G, H, I, ABuilder: PathBuilder, BBuilder: Pa
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf path builder allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf path builder as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf path builders as "any of the listed path builder builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
 
 ``` 
           -- Settings
@@ -369,19 +369,19 @@ Read AnyOf path builders as "any of the listed path builder builds the path". Gi
           -- Detail
 ```
 
-Keep in mind, that the order of the listed path builders matters. The first path builders that can handle the path will build it.
+Keep in mind, that the order of the listed `PathBuilder`s matters. The first `PathBuilder`s that can handle the path will build it.
 
-⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf path builders if a screen can be followed up by more than ten screens ⚠️
+⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf `PathBuilder`s if a screen can be followed up by more than ten screens ⚠️
 
 ``` swift
  .screen(
    //  ...
      nesting: .anyOf(
        .anyOf(
-       // ... up to 10 pathBuilders here
+       // ... up to 10 `PathBuilder`s here
        ),
        .anyOf(
-       // ... the other path builders
+       // ... the other `PathBuilder`s
        )
      )
  )
@@ -405,9 +405,9 @@ static func anyOf<A, B, C, D, E, F, G, H, I, J, ABuilder: PathBuilder, BBuilder:
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf path builder allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf path builder as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf path builders as "any of the listed path builder builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
 
 ``` 
           -- Settings
@@ -415,19 +415,19 @@ Read AnyOf path builders as "any of the listed path builder builds the path". Gi
           -- Detail
 ```
 
-Keep in mind, that the order of the listed path builders matters. The first path builders that can handle the path will build it.
+Keep in mind, that the order of the listed `PathBuilder`s matters. The first `PathBuilder`s that can handle the path will build it.
 
-⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf path builders if a screen can be followed up by more than ten screens ⚠️
+⚠️ The anyOf PathBuilder is limited to 10 elements, stack .anyOf `PathBuilder`s if a screen can be followed up by more than ten screens ⚠️
 
 ``` swift
  .screen(
    //  ...
      nesting: .anyOf(
        .anyOf(
-       // ... up to 10 pathBuilders here
+       // ... up to 10 `PathBuilder`s here
        ),
        .anyOf(
-       // ... the other path builders
+       // ... the other `PathBuilder`s
        )
      )
  )
@@ -436,8 +436,8 @@ Keep in mind, that the order of the listed path builders matters. The first path
 
 ### `conditional(either:or:basedOn:)`
 
-The conditional path builder controls which path builder is reponsible for building the routing path based on condition.
-In some cases, you want to make sure that the user will never be able to reach certain parts of your application. For example, you might want to show a login screen as long the user hasn't logged in. For these cases, you can use a conditional path builders.
+The conditional `PathBuilder` controls which `PathBuilder` is reponsible for building the routing path based on condition.
+In some cases, you want to make sure that the user will never be able to reach certain parts of your application. For example, you might want to show a login screen as long the user hasn't logged in. For these cases, you can use a conditional `PathBuilder`s.
 
 ``` swift
 static func conditional<If: PathBuilder, Else: PathBuilder>(either: If, or: Else, basedOn condition: @escaping () -> Bool) -> some PathBuilder
@@ -463,13 +463,13 @@ The example here would never built routing paths using the HomeScreen.nuilder if
 
 ### `` `if`(_:then:) ``
 
-The if path builder controls which path builder is reponsible for building the routing path based on condition.
+The if `PathBuilder` controls which `PathBuilder` is reponsible for building the routing path based on condition.
 
 ``` swift
 static func `if`<If: PathBuilder>(_ condition: @escaping () -> Bool, then builder: If) -> some PathBuilder
 ```
 
-In some cases, you want to make sure that the user will never be able to reach certain parts of your application. For example, you might want to show a login screen as long the user hasn't logged in. For these cases, you can use a conditional path builders.
+In some cases, you want to make sure that the user will never be able to reach certain parts of your application. For example, you might want to show a login screen as long the user hasn't logged in. For these cases, you can use a conditional `PathBuilder`s.
 
 ### Example
 
@@ -489,13 +489,13 @@ The example here would never built routing paths using the HomeScreen.nuilder if
 
 ### `` `if`(_:then:else:) ``
 
-The if path builder controls which path builder is reponsible for building the routing path based on condition.
+The if `PathBuilder` controls which `PathBuilder` is reponsible for building the routing path based on condition.
 
 ``` swift
 static func `if`<If: PathBuilder, Else: PathBuilder>(_ condition: @escaping () -> Bool, then thenBuilder: If, else elseBuilder: Else) -> _PathBuilder<EitherAB<If.Content, Else.Content>>
 ```
 
-In some cases, you want to make sure that the user will never be able to reach certain parts of your application. For example, you might want to show a login screen as long the user hasn't logged in. For these cases, you can use a conditional path builders.
+In some cases, you want to make sure that the user will never be able to reach certain parts of your application. For example, you might want to show a login screen as long the user hasn't logged in. For these cases, you can use a conditional `PathBuilder`s.
 
 ### Example
 
@@ -517,7 +517,7 @@ The example here would never built routing paths using the HomeScreen.nuilder if
 
 ### `` `if`(`let`:then:else:) ``
 
-The ifLet path builder unwraps an optional value and provides it to the path builder defining closure.
+The ifLet `PathBuilder` unwraps an optional value and provides it to the `PathBuilder` defining closure.
 
 ``` swift
 static func `if`<LetContent, If: PathBuilder, Else: PathBuilder>(`let`: @escaping () -> LetContent?, then: @escaping (LetContent) -> If, else: Else) -> _PathBuilder<EitherAB<If.Content, Else.Content>>
@@ -538,12 +538,12 @@ static func `if`<LetContent, If: PathBuilder, Else: PathBuilder>(`let`: @escapin
 #### Parameters
 
   - let: Closure unwrapping a value.
-  - then: Closure defining the path builder based on the unwrapped screen object.
+  - then: Closure defining the `PathBuilder` based on the unwrapped screen object.
   - else: Fallback pathbuilder used if the screen cannot be unwrapped.
 
 ### `` `if`(screen:else:) ``
 
-The if screen path builder unwraps a screen, if the path element matches the screen type, and provides it to the path builder defining closure.
+The if screen `PathBuilder` unwraps a screen, if the path element matches the screen type, and provides it to the `PathBuilder` defining closure.
 
 ``` swift
 static func `if`<S: Screen, If: PathBuilder, Else: PathBuilder>(screen pathBuilder: @escaping (S) -> If, else: Else) -> _PathBuilder<EitherAB<If.Content, Else.Content>>
@@ -560,12 +560,12 @@ static func `if`<S: Screen, If: PathBuilder, Else: PathBuilder>(screen pathBuild
 
 #### Parameters
 
-  - screen: Closure defining the path builder based on the unwrapped screen object.
+  - screen: Closure defining the `PathBuilder` based on the unwrapped screen object.
   - else: Fallback pathbuilder used if the screen cannot be unwrapped.
 
 ### `` `if`(screen:) ``
 
-The if screen path builder unwraps a screen, if the path element matches the screen type, and provides it to the path builder defining closure.
+The if screen `PathBuilder` unwraps a screen, if the path element matches the screen type, and provides it to the `PathBuilder` defining closure.
 
 ``` swift
 static func `if`<S: Screen, If: PathBuilder>(screen pathBuilder: @escaping (S) -> If) -> _PathBuilder<EitherAB<If.Content, Never>>
@@ -581,7 +581,7 @@ static func `if`<S: Screen, If: PathBuilder>(screen pathBuilder: @escaping (S) -
 
 #### Parameters
 
-  - screen: Closure defining the path builder based on the unwrapped screen object.
+  - screen: Closure defining the `PathBuilder` based on the unwrapped screen object.
 
 ### `screen(onAppear:content:nesting:)`
 
@@ -591,7 +591,7 @@ PathBuilder responsible for a single screen.
 static func screen<S: Screen, Content: View, SuccessorBuilder: PathBuilder, Successor>(onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping (S) -> Content, nesting: SuccessorBuilder) -> _PathBuilder<Routed<Content, Successor>> where SuccessorBuilder.Content == Successor
 ```
 
-The screen path builder describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
+The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
 
 ### Example
 
@@ -604,13 +604,13 @@ The screen path builder describes how a single screen is built.  The content clo
 )
 ```
 
-The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting path builder to build the remaining path.
+The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting `PathBuilder` to build the remaining path.
 
 #### Parameters
 
   - onAppear: Called whenever the screen appears. The passed bool is true, if it is the screens initial appear.
   - content: Closure describing how to build a SwiftUI view given the screen data.
-  - nesting: Any path builder that can follow after this screen
+  - nesting: Any `PathBuilder` that can follow after this screen
 
 ### `screen(onAppear:content:)`
 
@@ -620,7 +620,7 @@ PathBuilder responsible for a single screen.
 static func screen<S: Screen, Content: View>(onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping (S) -> Content) -> _PathBuilder<Routed<Content, Never>>
 ```
 
-The screen path builder describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
+The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
 
 ### Example
 
@@ -632,7 +632,7 @@ The screen path builder describes how a single screen is built.  The content clo
  )
 ```
 
-The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting path builder to build the remaining path.
+The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting `PathBuilder` to build the remaining path.
 
 #### Parameters
 
@@ -641,13 +641,13 @@ The Home screen builder extracts `HomeScreen` instances from the routing path an
 
 ### `screen(_:onAppear:content:nesting:)`
 
-Creates a path builder responsible for a single screen.
+Creates a `PathBuilder` responsible for a single screen.
 
 ``` swift
 static func screen<S: Screen, Content: View, SuccessorBuilder: PathBuilder, Successor>(_ type: S.Type, onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping () -> Content, nesting: SuccessorBuilder) -> _PathBuilder<Routed<Content, Successor>> where SuccessorBuilder.Content == Successor
 ```
 
-The screen path builder describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
+The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
 
 ### Example
 
@@ -661,14 +661,14 @@ PathBuilder.screen(
 )
 ```
 
-The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting path builder to build the remaining path.
+The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting `PathBuilder` to build the remaining path.
 
 #### Parameters
 
-  - type: Defines which screens are handled by the path builder.
+  - type: Defines which screens are handled by the `PathBuilder`.
   - onAppear: Called whenever the screen appears. The passed bool is true, if it is the screens initial appear.
   - content: Closure describing how to build a SwiftUI view, if the current path element is of the defined screen type.
-  - nesting: Any path builder that can follow after this screen
+  - nesting: Any `PathBuilder` that can follow after this screen
 
 ### `screen(_:onAppear:content:)`
 
@@ -678,7 +678,7 @@ PathBuilder responsible for a single screen.
 static func screen<S: Screen, Content: View>(_ type: S.Type, onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping () -> Content) -> _PathBuilder<Routed<Content, Never>>
 ```
 
-The screen path builder describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
+The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
 
 ### Example
 
@@ -691,25 +691,25 @@ PathBuilder.screen(
 )
 ```
 
-The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting path builder to build the remaining path.
+The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting `PathBuilder` to build the remaining path.
 
 #### Parameters
 
-  - type: Defines which screens are handled by the path builder.
+  - type: Defines which screens are handled by the `PathBuilder`.
   - onAppear: Called whenever the screen appears. The passed bool is true, if it is the screens initial appear.
   - content: Closure describing how to build a SwiftUI view, if the current path element is of the defined screen type.
 
 ### `wildcard(screen:pathBuilder:)`
 
-Wildcard path builders replace any screen with a predefined one.
+Wildcard `PathBuilder`s replace any screen with a predefined one.
 
 ``` swift
 static func wildcard<S: Screen, ContentBuilder: PathBuilder, Content>(screen: S, pathBuilder: ContentBuilder) -> _PathBuilder<Content> where ContentBuilder.Content == Content
 ```
 
-Based on the example for the conditional path builder, you might run into a situation in which your deeplink parser parses a routing path that can only be handled by the homeScreenBuilder. This would lead to an empty application, which is unfortunate.
+Based on the example for the conditional `PathBuilder`, you might run into a situation in which your deeplink parser parses a routing path that can only be handled by the homeScreenBuilder. This would lead to an empty application, which is unfortunate.
 
-To mitigate this problem, you can combine a conditional path builder with a wildcard path builder:
+To mitigate this problem, you can combine a conditional `PathBuilder` with a wildcard `PathBuilder`:
 
 ``` swift
 .conditional(
@@ -729,16 +729,16 @@ This is example basically states: Whatever path I get, the first element should 
 
 ### ⚠️ Warning ⚠️
 
-If you use a wildcard path builder in as part of an anyOf path builder, make sure it is the last one in the list. If it isn't, it will swallow all screens and the path builders listed after the wildcard will be ignored.
+If you use a wildcard `PathBuilder` in as part of an anyOf `PathBuilder`, make sure it is the last one in the list. If it isn't, it will swallow all screens and the `PathBuilder`s listed after the wildcard will be ignored.
 
 #### Parameters
 
   - screen: The screen that replaces the current path element.
-  - pathBuilder: The path builder used to build the altered path.
+  - pathBuilder: The `PathBuilder` used to build the altered path.
 
 ### `ifLetStore(store:then:else:)`
 
-A path builder that safely unwraps a store of optional state in order to show one of two views.
+A `PathBuilder` that safely unwraps a store of optional state in order to show one of two views.
 
 ``` swift
 static func ifLetStore<State: Equatable, Action, If, Else, IfBuilder: PathBuilder, ElseBuilder: PathBuilder>(store: Store<State?, Action>, then: @escaping (Store<State, Action>) -> IfBuilder, else: ElseBuilder) -> _PathBuilder<EitherAB<If, Else>> where IfBuilder.Content == If, ElseBuilder.Content == Else
@@ -763,7 +763,7 @@ PathBuilder.ifLetStore(
 
 ### `ifLetStore(store:then:)`
 
-A path builder that safely unwraps a store of optional state in order to show one of two views.
+A `PathBuilder` that safely unwraps a store of optional state in order to show one of two views.
 
 ``` swift
 static func ifLetStore<State: Equatable, Action, If, IfBuilder: PathBuilder>(store: Store<State?, Action>, then: @escaping (Store<State, Action>) -> IfBuilder) -> _PathBuilder<If> where IfBuilder.Content == If
