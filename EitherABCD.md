@@ -1,5 +1,7 @@
 # EitherABCD
 
+An either type, representing up to 4 different view types
+
 ``` swift
 public enum EitherABCD<A: View, B: View, C: View, D: View>
 ```

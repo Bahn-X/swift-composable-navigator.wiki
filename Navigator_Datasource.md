@@ -1,5 +1,7 @@
 # Navigator.Datasource
 
+Observable Object exposing routing path changes
+
 ``` swift
 class Datasource: ObservableObject
 ```

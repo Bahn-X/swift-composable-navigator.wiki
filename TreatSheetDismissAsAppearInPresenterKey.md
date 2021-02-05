@@ -1,5 +1,7 @@
 # TreatSheetDismissAsAppearInPresenterKey
 
+EnvironmentKey used to pass down treatSheetDismissAsAppearInPresenter down the view hierarchy
+
 ``` swift
 public enum TreatSheetDismissAsAppearInPresenterKey
 ```

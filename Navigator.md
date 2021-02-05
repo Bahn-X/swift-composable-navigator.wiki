@@ -1,5 +1,7 @@
 # Navigator
 
+Facade type erasing the type of the underlying datasource
+
 ``` swift
 public struct Navigator
 ```
@@ -114,6 +116,63 @@ navigator.goBack(to: A())
 #### Parameters
 
   - screen: Destination
+
+### `replace(path:)`
+
+Replace the current routing path with a new routing path.
+
+``` swift
+public func replace(path: AnyScreen)
+```
+
+**Example**
+
+``` swift
+// Curent path [(Content, ID)]
+// [(A, 0), (B, 1)]
+
+navigator.replace(
+  path: C().eraseToAnyScreen(), D().eraseToAnyScreen()
+)
+
+// New path
+// [(C, 0), (D, 1)]
+```
+
+#### Parameters
+
+  - path: The new routing path
+
+### `replace(path:)`
+
+Replace the current routing path with a new routing path.
+
+``` swift
+public func replace(path: [AnyScreen])
+```
+
+`replace(path:)` checks if a prefix  of the new path was already part of the replaced routing path and makes sure to keep the IDs and hasAppeared state intact.
+
+#### Example
+
+``` swift
+// Curent path [(Content, ID)]
+// [(A, 0), (B, 1)]
+
+navigator.replace(
+  path: [
+    C().eraseToAnyScreen(),
+    D().eraseToAnyScreen()
+  ]
+)
+
+// New path
+// [(C, 0), (D, 1)]
+```
+
+#### Parameters
+
+  - path: The new routing path
 
 ### `dismiss(id:)`
 

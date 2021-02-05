@@ -1,5 +1,7 @@
 # DeeplinkHandler
 
+Handles deeplinks by building the routing path based on a deeplink and replacing the current routing path
+
 ``` swift
 public struct DeeplinkHandler
 ```

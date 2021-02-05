@@ -1,7 +1,22 @@
 # DeeplinkComponent
 
+First class representation of a URL path component
+
 ``` swift
 public struct DeeplinkComponent: Hashable
+```
+
+# Example
+
+``` swift
+// scheme://name?flag&value=123
+DeeplinkComponent(
+   name: "name",
+   arguments: [
+     "flag": .flag,
+     "value": "123"
+   ]
+)
 ```
 
 ## Inheritance
@@ -12,14 +27,29 @@ public struct DeeplinkComponent: Hashable
 
 ### `init?(url:)`
 
+Initialise a deeplink component from a URL
+
 ``` swift
 public init?(url: URL)
 ```
 
-### `init(name:queryItems:)`
+### Example
 
 ``` swift
-public init(name: String, queryItems: [String: Argument]? = nil)
+// scheme://name?flag&value=123
+DeeplinkComponent(
+   name: "name",
+   arguments: [
+     "flag": .flag,
+     "value": "123"
+   ]
+)
+```
+
+### `init(name:arguments:)`
+
+``` swift
+public init(name: String, arguments: [String: Argument]? = nil)
 ```
 
 ## Properties

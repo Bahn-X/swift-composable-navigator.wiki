@@ -1,5 +1,7 @@
 # PathBuilder
 
+PathBuilders define how to build a routing path
+
 ``` swift
 public protocol PathBuilder
 ```

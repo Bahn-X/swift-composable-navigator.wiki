@@ -1,5 +1,7 @@
 # ParentScreenID
 
+EnvironmentKey identifying the screen ID of the screen preceding the screen the view is embedded in
+
 ``` swift
 public enum ParentScreenID
 ```

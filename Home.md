@@ -1,25 +1,43 @@
 # Types
 
   - [Deeplink](./Deeplink)
-  - [DeeplinkComponent](./DeeplinkComponent)
+  - [DeeplinkComponent](./DeeplinkComponent):
+    First class representation of a URL path component
   - [DeeplinkComponent.Argument](./DeeplinkComponent_Argument)
-  - [DeeplinkHandler](./DeeplinkHandler)
-  - [DeeplinkParser](./DeeplinkParser)
-  - [Navigator](./Navigator)
-  - [Navigator.Datasource](./Navigator_Datasource)
-  - [NavigatorKey](./NavigatorKey)
-  - [TreatSheetDismissAsAppearInPresenterKey](./TreatSheetDismissAsAppearInPresenterKey)
-  - [EitherAB](./EitherAB)
-  - [EitherABC](./EitherABC)
-  - [EitherABCD](./EitherABCD)
-  - [EitherABCDE](./EitherABCDE)
-  - [EitherABCDEF](./EitherABCDEF)
-  - [EitherABCDEFG](./EitherABCDEFG)
-  - [EitherABCDEFGH](./EitherABCDEFGH)
-  - [EitherABCDEFGHI](./EitherABCDEFGHI)
-  - [EitherABCDEFGHIJ](./EitherABCDEFGHIJ)
-  - [Routed](./Routed)
-  - [\_PathBuilder](./_PathBuilder)
+  - [DeeplinkHandler](./DeeplinkHandler):
+    Handles deeplinks by building the routing path based on a deeplink and replacing the current routing path
+  - [DeeplinkParser](./DeeplinkParser):
+    Convenience Type allowing to define DeeplinkParser based on a closure.
+  - [Navigator](./Navigator):
+    Facade type erasing the type of the underlying datasource
+  - [Navigator.Datasource](./Navigator_Datasource):
+    Observable Object exposing routing path changes
+  - [NavigatorKey](./NavigatorKey):
+    EnvironmentKey identifying the navigator allowing routing path mutations
+  - [TreatSheetDismissAsAppearInPresenterKey](./TreatSheetDismissAsAppearInPresenterKey):
+    EnvironmentKey used to pass down treatSheetDismissAsAppearInPresenter down the view hierarchy
+  - [EitherAB](./EitherAB):
+    An either type, representing up to 2 different view types
+  - [EitherABC](./EitherABC):
+    An either type, representing up to 3 different view types
+  - [EitherABCD](./EitherABCD):
+    An either type, representing up to 4 different view types
+  - [EitherABCDE](./EitherABCDE):
+    An either type, representing up to 5 different view types
+  - [EitherABCDEF](./EitherABCDEF):
+    An either type, representing up to 6 different view types
+  - [EitherABCDEFG](./EitherABCDEFG):
+    An either type, representing up to 7 different view types
+  - [EitherABCDEFGH](./EitherABCDEFGH):
+    An either type, representing up to 8 different view types
+  - [EitherABCDEFGHI](./EitherABCDEFGHI):
+    An either type, representing up to 9 different view types
+  - [EitherABCDEFGHIJ](./EitherABCDEFGHIJ):
+    An either type, representing up to 10 different view types
+  - [Routed](./Routed):
+    Screen container view, taking care of push and sheet bindings.
+  - [\_PathBuilder](./_PathBuilder):
+    Convenience type to define PathBuilders based on a build closure
   - [PathBuilders](./PathBuilders):
     Namespace enum for all available PathBuilders
   - [Root](./Root):
@@ -27,14 +45,17 @@
   - [AnyScreen](./AnyScreen)
   - [IdentifiedScreen](./IdentifiedScreen):
     An identified representation of a screen in a routing path
-  - [ParentScreenID](./ParentScreenID)
-  - [CurrentScreenID](./CurrentScreenID)
+  - [ParentScreenID](./ParentScreenID):
+    EnvironmentKey identifying the screen ID of the screen preceding the screen the view is embedded in
+  - [CurrentScreenID](./CurrentScreenID):
+    EnvironmentKey identifying the screen ID of the screen the view is embedded in
   - [ScreenPresentationStyle](./ScreenPresentationStyle):
     Defines how a screen is presented
 
 # Protocols
 
-  - [PathBuilder](./PathBuilder)
+  - [PathBuilder](./PathBuilder):
+    PathBuilders define how to build a routing path
   - [Screen](./Screen):
     The Screen protocol is the underlying protocol for routing path elements. Each routing path element defines how it is presented.
 

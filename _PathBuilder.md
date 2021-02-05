@@ -1,5 +1,7 @@
 # \_PathBuilder
 
+Convenience type to define PathBuilders based on a build closure
+
 ``` swift
 public struct _PathBuilder<Content: View>: PathBuilder
 ```

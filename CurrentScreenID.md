@@ -1,5 +1,7 @@
 # CurrentScreenID
 
+EnvironmentKey identifying the screen ID of the screen the view is embedded in
+
 ``` swift
 public enum CurrentScreenID
 ```

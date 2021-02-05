@@ -1,5 +1,7 @@
 # Routed
 
+Screen container view, taking care of push and sheet bindings.
+
 ``` swift
 public struct Routed<Content: View, Next: View>: View
 ```
