@@ -31,6 +31,19 @@ convenience init<S: Screen>(root: S, screenID: @escaping () -> ScreenID = Screen
   - root: The application's root screen
   - screenID: Closure used to initialise `ScreenID`s for new routing path elements
 
+### `init(root:screenID:)`
+
+Initialise a data source given a root screen.
+
+``` swift
+convenience init(root: AnyScreen, screenID: @escaping () -> ScreenID = ScreenID.init)
+```
+
+#### Parameters
+
+  - root: The application's root screen
+  - screenID: Closure used to initialise `ScreenID`s for new routing path elements
+
 ### `init(path:screenID:)`
 
 Initialise a data source given a routing path.
