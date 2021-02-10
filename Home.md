@@ -7,7 +7,7 @@
   - [DeeplinkHandler](./DeeplinkHandler):
     Handles deeplinks by building the routing path based on a deeplink and replacing the current routing path
   - [DeeplinkParser](./DeeplinkParser):
-    Convenience Type allowing to define DeeplinkParser based on a closure.
+    `DeeplinkParser`s parse `RoutingPath`s from `Deeplink`s.
   - [Navigator](./Navigator):
     Facade type erasing the type of the underlying datasource
   - [Navigator.Datasource](./Navigator_Datasource):

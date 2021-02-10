@@ -1,10 +1,17 @@
 # DeeplinkParser
 
-Convenience Type allowing to define DeeplinkParser based on a closure.
+`DeeplinkParser`s parse `RoutingPath`s from `Deeplink`s.
 
 ``` swift
 public struct DeeplinkParser
 ```
+
+`DeeplinkParser`s are wrapper structs around a pure `(Deeplink) -> [AnyScreen]?` function and support composition.
+
+# Returns
+
+If a deeplink parser handles the input `Deeplink`, it returns a `RoutingPath` in the form of an `AnyScreen` array.
+If the deeplink parser is not responsible for parsing the deeplink, it returns nil.
 
 ## Initializers
 
@@ -38,7 +45,7 @@ public func parse(_ deeplink: Deeplink) -> [AnyScreen]?
 
 #### Returns
 
-If the DeepLinkParser is responsible for the passed deeplink, it returns the built routing path
+If the DeepLinkParser is responsible for the passed deeplink, it returns the built routing path. Else nil.
 
 ### `anyOf(_:)`
 
