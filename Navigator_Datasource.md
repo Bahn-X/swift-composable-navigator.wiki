@@ -79,10 +79,10 @@ let screenID: () -> ScreenID
 func go(to successor: AnyScreen, on id: ScreenID)
 ```
 
-### `append(path:to:)`
+### `go(to:on:)`
 
 ``` swift
-func append(path newPath: [AnyScreen], to id: ScreenID)
+func go(to newPath: [AnyScreen], on id: ScreenID)
 ```
 
 ### `goBack(to:)`
