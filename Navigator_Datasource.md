@@ -88,7 +88,7 @@ func go(to newPath: [AnyScreen], on id: ScreenID)
 ### `goBack(to:)`
 
 ``` swift
-func goBack(to predecessor: AnyScreen)
+func goBack(to id: ScreenID)
 ```
 
 ### `replace(path:)`

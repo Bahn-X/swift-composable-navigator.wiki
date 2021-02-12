@@ -8,6 +8,19 @@
     Handles deeplinks by building the routing path based on a deeplink and replacing the current routing path
   - [DeeplinkParser](./DeeplinkParser):
     `DeeplinkParser`s parse `RoutingPath`s from `Deeplink`s.
+  - [Navigator.NavigationIdentifier](./Navigator_NavigationIdentifier)
+  - [Navigator.GoToInvocation](./Navigator_GoToInvocation):
+    Testing helper
+  - [Navigator.GoToPathInvocation](./Navigator_GoToPathInvocation):
+    Testing helper
+  - [Navigator.ReplacePathInvocation](./Navigator_ReplacePathInvocation):
+    Testing helper
+  - [Navigator.GoBackToInvocation](./Navigator_GoBackToInvocation):
+    Testing helper
+  - [Navigator.DismissInvocation](./Navigator_DismissInvocation):
+    Testing helper
+  - [Navigator.DidAppearInvocation](./Navigator_DidAppearInvocation):
+    Testing helper
   - [Navigator](./Navigator):
     Facade type erasing the type of the underlying datasource
   - [Navigator.Datasource](./Navigator_Datasource):
@@ -46,10 +59,6 @@
     Type-erased representation of `Screen` objects
   - [IdentifiedScreen](./IdentifiedScreen):
     An identified representation of a `Screen` in a routing path
-  - [ParentScreenID](./ParentScreenID):
-    EnvironmentKey identifying the `ScreenID` of the screen preceding the screen the view is embedded in
-  - [CurrentScreenID](./CurrentScreenID):
-    EnvironmentKey identifying the `ScreenID` of the screen the view is embedded in
   - [ScreenPresentationStyle](./ScreenPresentationStyle):
     Defines how a screen is presented
 

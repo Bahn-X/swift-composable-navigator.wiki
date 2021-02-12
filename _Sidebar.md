@@ -2,7 +2,6 @@
 <summary>Types</summary>
 
   - [AnyScreen](./AnyScreen)
-  - [CurrentScreenID](./CurrentScreenID)
   - [Deeplink](./Deeplink)
   - [DeeplinkComponent](./DeeplinkComponent)
   - [DeeplinkComponent.Argument](./DeeplinkComponent.Argument)
@@ -20,8 +19,14 @@
   - [IdentifiedScreen](./IdentifiedScreen)
   - [Navigator](./Navigator)
   - [Navigator.Datasource](./Navigator.Datasource)
+  - [Navigator.DidAppearInvocation](./Navigator.DidAppearInvocation)
+  - [Navigator.DismissInvocation](./Navigator.DismissInvocation)
+  - [Navigator.GoBackToInvocation](./Navigator.GoBackToInvocation)
+  - [Navigator.GoToInvocation](./Navigator.GoToInvocation)
+  - [Navigator.GoToPathInvocation](./Navigator.GoToPathInvocation)
+  - [Navigator.NavigationIdentifier](./Navigator.NavigationIdentifier)
+  - [Navigator.ReplacePathInvocation](./Navigator.ReplacePathInvocation)
   - [NavigatorKey](./NavigatorKey)
-  - [ParentScreenID](./ParentScreenID)
   - [PathBuilders](./PathBuilders)
   - [Root](./Root)
   - [Routed](./Routed)
