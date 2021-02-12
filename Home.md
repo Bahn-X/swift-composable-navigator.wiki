@@ -19,6 +19,10 @@
     Testing helper
   - [Navigator.DismissInvocation](./Navigator_DismissInvocation):
     Testing helper
+  - [Navigator.ReplaceScreenInvocation](./Navigator_ReplaceScreenInvocation):
+    Testing helper
+  - [Navigator.ReplaceContentInvocation](./Navigator_ReplaceContentInvocation):
+    Testing helper
   - [Navigator.DidAppearInvocation](./Navigator_DidAppearInvocation):
     Testing helper
   - [Navigator](./Navigator):
@@ -47,6 +51,8 @@
     An either type, representing up to 9 different view types
   - [EitherABCDEFGHIJ](./EitherABCDEFGHIJ):
     An either type, representing up to 10 different view types
+  - [PathBuilders.WildcardView](./PathBuilders_WildcardView):
+    Wildcard View replaces the current path element with the passed wildcard, when it appears.
   - [Routed](./Routed):
     Screen container view, taking care of push and sheet bindings.
   - [\_PathBuilder](./_PathBuilder):

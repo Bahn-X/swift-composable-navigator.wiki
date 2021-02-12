@@ -12,10 +12,10 @@ public struct Routed<Content: View, Next: View>: View
 
 ## Initializers
 
-### `init(wrapping:content:onAppear:next:)`
+### `init(content:onAppear:next:)`
 
 ``` swift
-public init(wrapping: AnyScreen, content: Content, onAppear: @escaping (Bool) -> Void, next: (([IdentifiedScreen]) -> Next?)?)
+public init(content: Content, onAppear: @escaping (Bool) -> Void, next: (([IdentifiedScreen]) -> Next?)?)
 ```
 
 ## Properties

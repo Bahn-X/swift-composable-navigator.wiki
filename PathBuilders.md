@@ -704,7 +704,7 @@ The Home screen builder extracts `HomeScreen` instances from the routing path an
 Wildcard `PathBuilder`s replace any screen with a predefined one.
 
 ``` swift
-static func wildcard<S: Screen, ContentBuilder: PathBuilder, Content>(screen: S, pathBuilder: ContentBuilder) -> _PathBuilder<Content> where ContentBuilder.Content == Content
+static func wildcard<S: Screen, ContentBuilder: PathBuilder, Content>(screen: S, pathBuilder: ContentBuilder) -> _PathBuilder<WildcardView<Content,S>> where ContentBuilder.Content == Content
 ```
 
 Based on the example for the conditional `PathBuilder`, you might run into a situation in which your deeplink parser parses a routing path that can only be handled by the homeScreenBuilder. This would lead to an empty application, which is unfortunate.

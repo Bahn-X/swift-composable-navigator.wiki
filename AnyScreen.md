@@ -3,12 +3,12 @@
 Type-erased representation of `Screen` objects
 
 ``` swift
-public struct AnyScreen: Hashable
+public struct AnyScreen: Hashable, Screen
 ```
 
 ## Inheritance
 
-`Hashable`
+`Hashable`, [`Screen`](./Screen)
 
 ## Initializers
 
@@ -16,6 +16,14 @@ public struct AnyScreen: Hashable
 
 ``` swift
 public init<S: Screen>(_ route: S)
+```
+
+## Properties
+
+### `presentationStyle`
+
+``` swift
+let presentationStyle: ScreenPresentationStyle
 ```
 
 ## Methods

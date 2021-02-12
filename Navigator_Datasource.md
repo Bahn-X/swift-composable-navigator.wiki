@@ -109,6 +109,18 @@ func dismiss(id: ScreenID)
 func dismissSuccessor(of id: ScreenID) -> Void
 ```
 
+### `replaceContent(of:with:)`
+
+``` swift
+func replaceContent(of id: ScreenID, with newContent: AnyScreen) -> Void
+```
+
+### `replace(screen:with:)`
+
+``` swift
+func replace(screen: AnyScreen, with newContent: AnyScreen) -> Void
+```
+
 ### `didAppear(id:)`
 
 ``` swift
