@@ -3,7 +3,7 @@
 Screen container view, taking care of push and sheet bindings.
 
 ``` swift
-public struct Routed<Content: View, Next: View>: View
+public struct Routed<Content: View, Successor: View>: View
 ```
 
 ## Inheritance
@@ -15,7 +15,7 @@ public struct Routed<Content: View, Next: View>: View
 ### `init(content:onAppear:next:)`
 
 ``` swift
-public init(content: Content, onAppear: @escaping (Bool) -> Void, next: (([IdentifiedScreen]) -> Next?)?)
+public init(content: Content, onAppear: @escaping (Bool) -> Void, next: @escaping ([IdentifiedScreen]) -> Successor?)
 ```
 
 ## Properties
