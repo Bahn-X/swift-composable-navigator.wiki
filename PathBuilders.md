@@ -791,7 +791,7 @@ PathBuilder.ifLetStore(
 A `PathBuilder` that safely unwraps a store of optional state in order to show one of two views.
 
 ``` swift
-static func ifLetStore<State: Equatable, Action, If, IfBuilder: PathBuilder>(store: Store<State?, Action>, then: @escaping (Store<State, Action>) -> IfBuilder) -> _PathBuilder<If> where IfBuilder.Content == If
+static func ifLetStore<State: Equatable, Action, If, IfBuilder: PathBuilder>(store: Store<State?, Action>, then: @escaping (Store<State, Action>) -> IfBuilder) -> _PathBuilder<EitherAB<If, Never>> where IfBuilder.Content == If
 ```
 
 When the underlying state is non-`nil`, the `then` closure will be performed with a `Store` that
