@@ -106,19 +106,19 @@ func dismiss(id: ScreenID)
 ### `dismissSuccessor(of:)`
 
 ``` swift
-func dismissSuccessor(of id: ScreenID) -> Void
+func dismissSuccessor(of id: ScreenID)
 ```
 
 ### `replaceContent(of:with:)`
 
 ``` swift
-func replaceContent(of id: ScreenID, with newContent: AnyScreen) -> Void
+func replaceContent(of id: ScreenID, with newContent: AnyScreen)
 ```
 
 ### `replace(screen:with:)`
 
 ``` swift
-func replace(screen: AnyScreen, with newContent: AnyScreen) -> Void
+func replace(screen: AnyScreen, with newContent: AnyScreen)
 ```
 
 ### `didAppear(id:)`

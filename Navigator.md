@@ -66,6 +66,14 @@ let stub
 
 ## Methods
 
+### `debug(log:dumpPath:)`
+
+Enable  logging received function calls and path changes.
+
+``` swift
+func debug(log: @escaping (String) -> Void = { print($0) }, dumpPath: @escaping ([IdentifiedScreen]) -> Void = { dump($0) }) -> Navigator
+```
+
 ### `mock(path:go:goToOnScreen:goToPath:goToPathOnScreen:goBack:goBackToID:replace:dismiss:dismissScreen:dismissSuccessor:dismissSuccessorOfScreen:replaceContent:replaceScreen:didAppear:)`
 
 ``` swift
@@ -505,11 +513,3 @@ navigator.replace(screen: A(), with: E())
 
   - screen: `Screen` getting replaced
   - newContent: The new screen that will replace the screen associated with the passed `ScreenID`
-
-### `debug()`
-
-Enable  logging received function calls and path changes.
-
-``` swift
-func debug() -> Navigator
-```
