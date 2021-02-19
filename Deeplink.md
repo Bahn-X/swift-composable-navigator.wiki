@@ -1,5 +1,7 @@
 # Deeplink
 
+First class representation of a deeplink based on URLs
+
 ``` swift
 public struct Deeplink: Hashable
 ```
@@ -15,7 +17,7 @@ public struct Deeplink: Hashable
 Initialise a deeplink from a URL, matching the passed Scheme
 
 ``` swift
-init?(url: URL, matching scheme: String)
+public init?(url: URL, matching scheme: String)
 ```
 
 Typically used to parse deeplinks from URL scheme triggers

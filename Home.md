@@ -1,6 +1,7 @@
 # Types
 
-  - [Deeplink](./Deeplink)
+  - [Deeplink](./Deeplink):
+    First class representation of a deeplink based on URLs
   - [DeeplinkComponent](./DeeplinkComponent):
     First class representation of a URL path component
   - [DeeplinkComponent.Argument](./DeeplinkComponent_Argument)
