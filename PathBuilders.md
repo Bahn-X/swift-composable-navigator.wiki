@@ -453,7 +453,7 @@ In some cases, you want to make sure that the user will never be able to reach c
 )
 ```
 
-The example here would never built navigation paths using the HomeScreen.nuilder if the user isn't logged in. The condition is checked on each change of the navigation path.
+The example here would never built navigation paths using the HomeScreen.Builder if the user isn't logged in. The condition is checked on each change of the navigation path.
 
 #### Parameters
 
@@ -480,7 +480,7 @@ In some cases, you want to make sure that the user will never be able to reach c
 )
 ```
 
-The example here would never built navigation paths using the HomeScreen.nuilder if the user isn't logged in. The condition is checked on each change of the navigation path.
+The example here would never built navigation paths using the HomeScreen.Builder if the user isn't logged in. The condition is checked on each change of the navigation path.
 
 #### Parameters
 
