@@ -1,6 +1,6 @@
 # IdentifiedScreen
 
-An identified representation of a `Screen` in a routing path
+An identified representation of a `Screen` in a navigation path
 
 ``` swift
 public struct IdentifiedScreen: Hashable, Identifiable

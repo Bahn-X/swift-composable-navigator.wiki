@@ -13,7 +13,7 @@ public enum PathBuilders
 The empty `PathBuilder` does not build any screen and just returns nil for all screens.
 
 ``` swift
-var empty: _PathBuilder<Never>
+var empty: EmptyBuilder
 ```
 
 The .empty PathBuilder can be used as a stub value.
@@ -30,16 +30,16 @@ static func anyOf<A, B, ABuilder: PathBuilder, BBuilder: PathBuilder>(_ a: ABuil
 .screen(
 //  ...
   nesting: PathBuilders.anyOf(
-    SettingsScreen.builder(store: settingsStore),
-    DetailScreen.builder(store: detailStore)
+    SettingsScreen.Builder(store: settingsStore),
+    DetailScreen.Builder(store: detailStore)
   )
 )
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
 ``` 
           -- Settings
@@ -76,16 +76,16 @@ static func anyOf<A, B, C, ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilde
 .screen(
 //  ...
   nesting: PathBuilders.anyOf(
-    SettingsScreen.builder(store: settingsStore),
-    DetailScreen.builder(store: detailStore)
+    SettingsScreen.Builder(store: settingsStore),
+    DetailScreen.Builder(store: detailStore)
   )
 )
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
 ``` 
           -- Settings
@@ -122,16 +122,16 @@ static func anyOf<A, B, C, D, ABuilder: PathBuilder, BBuilder: PathBuilder, CBui
 .screen(
 //  ...
   nesting: PathBuilders.anyOf(
-    SettingsScreen.builder(store: settingsStore),
-    DetailScreen.builder(store: detailStore)
+    SettingsScreen.Builder(store: settingsStore),
+    DetailScreen.Builder(store: detailStore)
   )
 )
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
 ``` 
           -- Settings
@@ -168,16 +168,16 @@ static func anyOf<A, B, C, D, E, ABuilder: PathBuilder, BBuilder: PathBuilder, C
 .screen(
 //  ...
   nesting: PathBuilders.anyOf(
-    SettingsScreen.builder(store: settingsStore),
-    DetailScreen.builder(store: detailStore)
+    SettingsScreen.Builder(store: settingsStore),
+    DetailScreen.Builder(store: detailStore)
   )
 )
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
 ``` 
           -- Settings
@@ -214,16 +214,16 @@ static func anyOf<A, B, C, D, E, F, ABuilder: PathBuilder, BBuilder: PathBuilder
 .screen(
 //  ...
   nesting: PathBuilders.anyOf(
-    SettingsScreen.builder(store: settingsStore),
-    DetailScreen.builder(store: detailStore)
+    SettingsScreen.Builder(store: settingsStore),
+    DetailScreen.Builder(store: detailStore)
   )
 )
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
 ``` 
           -- Settings
@@ -260,16 +260,16 @@ static func anyOf<A, B, C, D, E, F, G, ABuilder: PathBuilder, BBuilder: PathBuil
 .screen(
 //  ...
   nesting: PathBuilders.anyOf(
-    SettingsScreen.builder(store: settingsStore),
-    DetailScreen.builder(store: detailStore)
+    SettingsScreen.Builder(store: settingsStore),
+    DetailScreen.Builder(store: detailStore)
   )
 )
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
 ``` 
           -- Settings
@@ -306,16 +306,16 @@ static func anyOf<A, B, C, D, E, F, G, H, ABuilder: PathBuilder, BBuilder: PathB
 .screen(
 //  ...
   nesting: PathBuilders.anyOf(
-    SettingsScreen.builder(store: settingsStore),
-    DetailScreen.builder(store: detailStore)
+    SettingsScreen.Builder(store: settingsStore),
+    DetailScreen.Builder(store: detailStore)
   )
 )
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
 ``` 
           -- Settings
@@ -352,16 +352,16 @@ static func anyOf<A, B, C, D, E, F, G, H, I, ABuilder: PathBuilder, BBuilder: Pa
 .screen(
 //  ...
   nesting: PathBuilders.anyOf(
-    SettingsScreen.builder(store: settingsStore),
-    DetailScreen.builder(store: detailStore)
+    SettingsScreen.Builder(store: settingsStore),
+    DetailScreen.Builder(store: detailStore)
   )
 )
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
 ``` 
           -- Settings
@@ -398,16 +398,16 @@ static func anyOf<A, B, C, D, E, F, G, H, I, J, ABuilder: PathBuilder, BBuilder:
 .screen(
 //  ...
   nesting: PathBuilders.anyOf(
-    SettingsScreen.builder(store: settingsStore),
-    DetailScreen.builder(store: detailStore)
+    SettingsScreen.Builder(store: settingsStore),
+    DetailScreen.Builder(store: detailStore)
   )
 )
 ...
 ```
 
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible routing paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
-Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app routing tree would be:
+Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
 ``` 
           -- Settings
@@ -434,36 +434,9 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 ...
 ```
 
-### `conditional(either:or:basedOn:)`
-
-The conditional `PathBuilder` controls which `PathBuilder` is reponsible for building the routing path based on condition.
-In some cases, you want to make sure that the user will never be able to reach certain parts of your application. For example, you might want to show a login screen as long the user hasn't logged in. For these cases, you can use a conditional `PathBuilder`s.
-
-``` swift
-static func conditional<If: PathBuilder, Else: PathBuilder>(either: If, or: Else, basedOn condition: @escaping () -> Bool) -> some PathBuilder
-```
-
-### Example
-
-``` swift
-  .conditional(
-    either: HomeScreen.builder(store: homeStore),
-    or: LoginScreen.builder(store: loginStore),
-    basedOn: { user.isLoggedIn }
-  )
-```
-
-The example here would never built routing paths using the HomeScreen.nuilder if the user isn't logged in. The condition is checked on each change of the routing path.
-
-#### Parameters
-
-  - either: PathBuilder used to build the routing path, if the condition is true.
-  - or: PathBuilder used to build the routing path, if the condition is false.
-  - basedOn: Condition evaluated every time the routing path is built.
-
 ### `` `if`(_:then:) ``
 
-The if `PathBuilder` controls which `PathBuilder` is reponsible for building the routing path based on condition.
+The if `PathBuilder` controls which `PathBuilder` is reponsible for building the navigation path based on condition.
 
 ``` swift
 static func `if`<If: PathBuilder>(_ condition: @escaping () -> Bool, then builder: If) -> _PathBuilder<EitherAB<If.Content, Never>>
@@ -476,20 +449,20 @@ In some cases, you want to make sure that the user will never be able to reach c
 ``` swift
 .if(
  { user.isLoggedIn },
- then: HomeScreen.builder(store: homeStore)
+ then: HomeScreen.Builder(store: homeStore)
 )
 ```
 
-The example here would never built routing paths using the HomeScreen.nuilder if the user isn't logged in. The condition is checked on each change of the routing path.
+The example here would never built navigation paths using the HomeScreen.nuilder if the user isn't logged in. The condition is checked on each change of the navigation path.
 
 #### Parameters
 
-  - condition: Condition evaluated every time the routing path is built.
-  - then: PathBuilder used to build the routing path, if the condition is true.
+  - condition: Condition evaluated every time the navigation path is built.
+  - then: PathBuilder used to build the navigation path, if the condition is true.
 
 ### `` `if`(_:then:else:) ``
 
-The if `PathBuilder` controls which `PathBuilder` is reponsible for building the routing path based on condition.
+The if `PathBuilder` controls which `PathBuilder` is reponsible for building the navigation path based on condition.
 
 ``` swift
 static func `if`<If: PathBuilder, Else: PathBuilder>(_ condition: @escaping () -> Bool, then thenBuilder: If, else elseBuilder: Else) -> _PathBuilder<EitherAB<If.Content, Else.Content>>
@@ -502,18 +475,18 @@ In some cases, you want to make sure that the user will never be able to reach c
 ``` swift
 .if(
  { user.isLoggedIn },
- then: HomeScreen.builder(store: homeStore),
- else: LoginScreen.builder(store: loginStore)
+ then: HomeScreen.Builder(store: homeStore),
+ else: LoginScreen.Builder(store: loginStore)
 )
 ```
 
-The example here would never built routing paths using the HomeScreen.nuilder if the user isn't logged in. The condition is checked on each change of the routing path.
+The example here would never built navigation paths using the HomeScreen.nuilder if the user isn't logged in. The condition is checked on each change of the navigation path.
 
 #### Parameters
 
-  - condition: Condition evaluated every time the routing path is built.
-  - then: PathBuilder used to build the routing path, if the condition is true.
-  - else: PathBuilder used to build the routing path, if the condition is false.
+  - condition: Condition evaluated every time the navigation path is built.
+  - then: PathBuilder used to build the navigation path, if the condition is true.
+  - else: PathBuilder used to build the navigation path, if the condition is false.
 
 ### `` `if`(`let`:then:else:) ``
 
@@ -529,7 +502,7 @@ static func `if`<LetContent, If: PathBuilder, Else: PathBuilder>(`let`: @escapin
 .if(
    let: { store.detailStore },
    then: { detailStore in
-     DetailScreen.builder(store: detailStore)
+     DetailScreen.Builder(store: detailStore)
    },
     else: // fallback if the value is not set.
 )
@@ -555,7 +528,7 @@ static func `if`<LetContent, If: PathBuilder>(`let`: @escaping () -> LetContent?
 .if(
    let: { store.detailStore },
    then: { detailStore in
-     DetailScreen.builder(store: detailStore)
+     DetailScreen.Builder(store: detailStore)
    },
     else: // fallback if the value is not set.
 )
@@ -577,7 +550,7 @@ static func `if`<S: Screen, If: PathBuilder, Else: PathBuilder>(screen pathBuild
 ``` swift
 .if(
  screen: { (screen: DetailScreen) in
-   DetailScreen.builder(store.detailStore(for: screen.id))
+   DetailScreen.Builder(store.detailStore(for: screen.id))
  },
  else: // fallback
 )
@@ -599,7 +572,7 @@ static func `if`<S: Screen, If: PathBuilder>(screen pathBuilder: @escaping (S) -
 ``` swift
 .if(
  screen: { (screen: DetailScreen) in
-   DetailScreen.builder(store.detailStore(for: screen.id))
+   DetailScreen.Builder(store.detailStore(for: screen.id))
  }
 )
 ```
@@ -613,7 +586,7 @@ static func `if`<S: Screen, If: PathBuilder>(screen pathBuilder: @escaping (S) -
 PathBuilder responsible for a single screen.
 
 ``` swift
-static func screen<S: Screen, Content: View, SuccessorBuilder: PathBuilder, Successor>(onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping (S) -> Content, nesting: SuccessorBuilder) -> _PathBuilder<Routed<Content, Successor>> where SuccessorBuilder.Content == Successor
+static func screen<S: Screen, Content: View, Successor: PathBuilder>(onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping (S) -> Content, nesting: Successor) -> _PathBuilder<NavigationNode<Content, Successor.Content>>
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
@@ -621,7 +594,7 @@ The screen `PathBuilder` describes how a single screen is built.  The content cl
 ### Example
 
 ``` swift
- PathBuilder.screen(
+ PathBuilders.screen(
   content: { (screen: HomeScreen) in
     HomeView(...)
   },
@@ -629,7 +602,7 @@ The screen `PathBuilder` describes how a single screen is built.  The content cl
 )
 ```
 
-The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting `PathBuilder` to build the remaining path.
+The Home screen builder extracts `HomeScreen` instances from the navigation path and uses it's nesting `PathBuilder` to build the remaining path.
 
 #### Parameters
 
@@ -642,7 +615,7 @@ The Home screen builder extracts `HomeScreen` instances from the routing path an
 PathBuilder responsible for a single screen.
 
 ``` swift
-static func screen<S: Screen, Content: View>(onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping (S) -> Content) -> _PathBuilder<Routed<Content, Never>>
+static func screen<S: Screen, Content: View>(onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping (S) -> Content) -> _PathBuilder<NavigationNode<Content, Never>>
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
@@ -650,14 +623,14 @@ The screen `PathBuilder` describes how a single screen is built.  The content cl
 ### Example
 
 ``` swift
- PathBuilder.screen(
+ PathBuilders.screen(
   content: { (screen: HomeScreen) in
     HomeView(...)
   }
  )
 ```
 
-The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting `PathBuilder` to build the remaining path.
+The Home screen builder extracts `HomeScreen` instances from the navigation path and uses it's nesting `PathBuilder` to build the remaining path.
 
 #### Parameters
 
@@ -669,7 +642,7 @@ The Home screen builder extracts `HomeScreen` instances from the routing path an
 Creates a `PathBuilder` responsible for a single screen.
 
 ``` swift
-static func screen<S: Screen, Content: View, SuccessorBuilder: PathBuilder, Successor>(_ type: S.Type, onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping () -> Content, nesting: SuccessorBuilder) -> _PathBuilder<Routed<Content, Successor>> where SuccessorBuilder.Content == Successor
+static func screen<S: Screen, Content: View, Successor: PathBuilder>(_ type: S.Type, onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping () -> Content, nesting: Successor) -> _PathBuilder<NavigationNode<Content, Successor.Content>>
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
@@ -677,7 +650,7 @@ The screen `PathBuilder` describes how a single screen is built.  The content cl
 ### Example
 
 ``` swift
-PathBuilder.screen(
+PathBuilders.screen(
   HomeScreen.self,
   content: {
     HomeView(...)
@@ -686,7 +659,7 @@ PathBuilder.screen(
 )
 ```
 
-The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting `PathBuilder` to build the remaining path.
+The Home screen builder extracts `HomeScreen` instances from the navigation path and uses it's nesting `PathBuilder` to build the remaining path.
 
 #### Parameters
 
@@ -700,7 +673,7 @@ The Home screen builder extracts `HomeScreen` instances from the routing path an
 PathBuilder responsible for a single screen.
 
 ``` swift
-static func screen<S: Screen, Content: View>(_ type: S.Type, onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping () -> Content) -> _PathBuilder<Routed<Content, Never>>
+static func screen<S: Screen, Content: View>(_ type: S.Type, onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping () -> Content) -> _PathBuilder<NavigationNode<Content, Never>>
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
@@ -708,7 +681,7 @@ The screen `PathBuilder` describes how a single screen is built.  The content cl
 ### Example
 
 ``` swift
-PathBuilder.screen(
+PathBuilders.screen(
   HomeScreen.self,
   content: {
     HomeView(...)
@@ -716,7 +689,7 @@ PathBuilder.screen(
 )
 ```
 
-The Home screen builder extracts `HomeScreen` instances from the routing path and uses it's nesting `PathBuilder` to build the remaining path.
+The Home screen builder extracts `HomeScreen` instances from the navigation path and uses it's nesting `PathBuilder` to build the remaining path.
 
 #### Parameters
 
@@ -729,10 +702,10 @@ The Home screen builder extracts `HomeScreen` instances from the routing path an
 Wildcard `PathBuilder`s replace any screen with a predefined one.
 
 ``` swift
-static func wildcard<S: Screen, ContentBuilder: PathBuilder, Content>(screen: S, pathBuilder: ContentBuilder) -> _PathBuilder<WildcardView<Content,S>> where ContentBuilder.Content == Content
+static func wildcard<S: Screen, ContentBuilder: PathBuilder, Content>(screen: S, pathBuilder: ContentBuilder) -> _PathBuilder<WildcardView<Content, S>> where ContentBuilder.Content == Content
 ```
 
-Based on the example for the conditional `PathBuilder`, you might run into a situation in which your deeplink parser parses a routing path that can only be handled by the homeScreenBuilder. This would lead to an empty application, which is unfortunate.
+Based on the example for the conditional `PathBuilder`, you might run into a situation in which your deeplink parser parses a navigation path that can only be handled by the homeScreenBuilder. This would lead to an empty application, which is unfortunate.
 
 To mitigate this problem, you can combine a conditional `PathBuilder` with a wildcard `PathBuilder`:
 
@@ -740,7 +713,7 @@ To mitigate this problem, you can combine a conditional `PathBuilder` with a wil
 .conditional(
     either: .wildcard(
         screen: HomeScreen(),
-        pathBuilder: HomeScreen.builder(store: homeStore)
+        pathBuilder: HomeScreen.Builder(store: homeStore)
     ),
     or: wildcard(
         screen: LoginScreen(),
@@ -770,13 +743,13 @@ static func ifLetStore<State: Equatable, Action, If, Else, IfBuilder: PathBuilde
 ```
 
 When the underlying state is non-`nil`, the `then` closure will be performed with a `Store` that
-holds onto non-optional state to build the routing path, and otherwise the `else` PathBuilder will be used.
+holds onto non-optional state to build the navigation path, and otherwise the `else` PathBuilder will be used.
 
 ``` swift
-PathBuilder.ifLetStore(
+PathBuilders.ifLetStore(
   store: store.scope(state: \SearchState.results, action: SearchAction.results),
-  then: { store in DetailScreen.builder(store: store) },
-  else: NotFoundScreen.builder()
+  then: { store in DetailScreen.Builder(store: store) },
+  else: NotFoundScreen.Builder()
 )
 ```
 
@@ -795,12 +768,12 @@ static func ifLetStore<State: Equatable, Action, If, IfBuilder: PathBuilder>(sto
 ```
 
 When the underlying state is non-`nil`, the `then` closure will be performed with a `Store` that
-holds onto non-optional state to build the routing path.
+holds onto non-optional state to build the navigation path.
 
 ``` swift
-PathBuilder.ifLetStore(
+PathBuilders.ifLetStore(
   store: store.scope(state: \SearchState.results, action: SearchAction.results),
-  then: { store in DetailScreen.builder(store: store) }
+  then: { store in DetailScreen.Builder(store: store) }
 )
 ```
 

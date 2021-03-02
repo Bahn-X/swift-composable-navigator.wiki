@@ -1,6 +1,6 @@
 # PathBuilder
 
-PathBuilders define how to build a routing path
+PathBuilders define how a navigation path is built
 
 ``` swift
 public protocol PathBuilder
@@ -11,5 +11,5 @@ public protocol PathBuilder
 ### build(path:​)
 
 ``` swift
-func build(path: [IdentifiedScreen]) -> Content?
+func build(path: PathComponentUpdate) -> Content?
 ```

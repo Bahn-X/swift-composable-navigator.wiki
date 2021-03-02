@@ -6,7 +6,7 @@ Root View of any ComposableNavigator driven application
 public struct Root<Builder: PathBuilder>: View
 ```
 
-Embeds the content in a `NavigationView` and builds the routing path, whenever it changes.
+Embeds the content in a `NavigationView` and builds the navigation path, whenever it changes.
 
 ## Usage
 
@@ -14,14 +14,24 @@ Embeds the content in a `NavigationView` and builds the routing path, whenever i
 import ComposableNavigator
 import SwiftUI
 
-let appBuilder: PathBuilder = PathBuilders.screen(
-  HomeScreen.self,
-  content: { HomeView(...) },
-  nesting: PathBuilders.anyOf(
-    DetailScreen.builder(...),
-    SettingsScreen.builder(...)
- )
-)
+struct AppNavigationTree: NavigationTree {
+  let homeViewModel: HomeViewModel
+  let detailViewModel: DetailViewModel
+  let settingsViewModel: SettingsViewModel
+
+  var builder: some PathBuilder {
+    Screen(
+      HomeScreen.self,
+      content: {
+        HomeView(viewModel: homeViewModel)
+      },
+      nesting: {
+        DetailScreen.Builder(viewModel: detailViewModel),
+        SettingsScreen.Builder(viewModel: settingsViewModel)
+      }
+    )
+  }
+}
 
 @main
 struct ExampleApp: App {
@@ -31,7 +41,7 @@ struct ExampleApp: App {
     WindowGroup {
       Root(
        dataSource: dataSource,
-       pathBuilder: appBuilder
+       pathBuilder: AppNavigationTree(...)
      )
     }
   }

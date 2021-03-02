@@ -17,6 +17,8 @@
   - [EitherABCDEFGHI](./EitherABCDEFGHI)
   - [EitherABCDEFGHIJ](./EitherABCDEFGHIJ)
   - [IdentifiedScreen](./IdentifiedScreen)
+  - [NavigationNode](./NavigationNode)
+  - [NavigationTreeBuilder](./NavigationTreeBuilder)
   - [Navigator](./Navigator)
   - [Navigator.Datasource](./Navigator.Datasource)
   - [Navigator.DidAppearInvocation](./Navigator.DidAppearInvocation)
@@ -29,10 +31,13 @@
   - [Navigator.ReplacePathInvocation](./Navigator.ReplacePathInvocation)
   - [Navigator.ReplaceScreenInvocation](./Navigator.ReplaceScreenInvocation)
   - [NavigatorKey](./NavigatorKey)
+  - [OnDismissView](./OnDismissView)
   - [PathBuilders](./PathBuilders)
+  - [PathBuilders.EmptyBuilder](./PathBuilders.EmptyBuilder)
   - [PathBuilders.WildcardView](./PathBuilders.WildcardView)
+  - [PathComponentUpdate](./PathComponentUpdate)
+  - [PathUpdate](./PathUpdate)
   - [Root](./Root)
-  - [Routed](./Routed)
   - [ScreenPresentationStyle](./ScreenPresentationStyle)
   - [TreatSheetDismissAsAppearInPresenterKey](./TreatSheetDismissAsAppearInPresenterKey)
   - [\_PathBuilder](./_PathBuilder)
@@ -42,6 +47,7 @@
 <details>
 <summary>Protocols</summary>
 
+  - [NavigationTree](./NavigationTree)
   - [PathBuilder](./PathBuilder)
   - [Screen](./Screen)
 

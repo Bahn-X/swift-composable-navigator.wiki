@@ -15,7 +15,7 @@ public struct _PathBuilder<Content: View>: PathBuilder
 ### `init(buildPath:)`
 
 ``` swift
-public init(buildPath: @escaping ([IdentifiedScreen]) -> Content?)
+public init(buildPath: @escaping (PathComponentUpdate) -> Content?)
 ```
 
 ## Methods
@@ -23,5 +23,5 @@ public init(buildPath: @escaping ([IdentifiedScreen]) -> Content?)
 ### `build(path:)`
 
 ``` swift
-public func build(path: [IdentifiedScreen]) -> Content?
+public func build(path: PathComponentUpdate) -> Content?
 ```

@@ -1,6 +1,6 @@
 # Navigator.Datasource
 
-Observable Object exposing routing path changes
+Observable Object exposing navigation path changes
 
 ``` swift
 class Datasource: ObservableObject
@@ -29,7 +29,7 @@ convenience init<S: Screen>(root: S, screenID: @escaping () -> ScreenID = Screen
 #### Parameters
 
   - root: The application's root screen
-  - screenID: Closure used to initialise `ScreenID`s for new routing path elements
+  - screenID: Closure used to initialise `ScreenID`s for new navigation path elements
 
 ### `init(root:screenID:)`
 
@@ -42,11 +42,11 @@ convenience init(root: AnyScreen, screenID: @escaping () -> ScreenID = ScreenID.
 #### Parameters
 
   - root: The application's root screen
-  - screenID: Closure used to initialise `ScreenID`s for new routing path elements
+  - screenID: Closure used to initialise `ScreenID`s for new navigation path elements
 
 ### `init(path:screenID:)`
 
-Initialise a data source given a routing path.
+Initialise a data source given a navigation path.
 
 ``` swift
 convenience init(path: [AnyScreen], screenID: @escaping () -> ScreenID = ScreenID.init)
@@ -54,15 +54,15 @@ convenience init(path: [AnyScreen], screenID: @escaping () -> ScreenID = ScreenI
 
 #### Parameters
 
-  - path: The routing path built on Root view appear
-  - screenID: Closure used to initialise `ScreenID`s for new routing path elements
+  - path: The navigation path built on Root view appear
+  - screenID: Closure used to initialise `ScreenID`s for new navigation path elements
 
 ## Properties
 
 ### `path`
 
 ``` swift
-var path: [IdentifiedScreen]
+var path: PathUpdate
 ```
 
 ### `screenID`
@@ -125,4 +125,10 @@ func replace(screen: AnyScreen, with newContent: AnyScreen)
 
 ``` swift
 func didAppear(id: ScreenID)
+```
+
+### `update(path:)`
+
+``` swift
+private func update(path newValue: [IdentifiedScreen])
 ```
