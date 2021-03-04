@@ -12,16 +12,16 @@ public struct _PathBuilder<Content: View>: PathBuilder
 
 ## Initializers
 
-### `init(buildPath:)`
+### `init(_:)`
 
 ``` swift
-public init(buildPath: @escaping (PathComponentUpdate) -> Content?)
+public init(_ buildPathElement: @escaping (AnyScreen) -> Content?)
 ```
 
 ## Methods
 
-### `build(path:)`
+### `build(pathElement:)`
 
 ``` swift
-public func build(path: PathComponentUpdate) -> Content?
+public func build(pathElement: AnyScreen) -> Content?
 ```

@@ -77,9 +77,10 @@
 
 # Protocols
 
-  - [NavigationTree](./NavigationTree)
+  - [NavigationTree](./NavigationTree):
+    `NavigationTree`s define all valid navigation paths in an application
   - [PathBuilder](./PathBuilder):
-    PathBuilders define how a navigation path is built
+    PathBuilders define how a navigation path is built into a view hierarchy
   - [Screen](./Screen):
     The Screen protocol is the underlying protocol for navigation path elements. Each navigation path element defines how it is presented.
 

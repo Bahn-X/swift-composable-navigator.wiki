@@ -15,7 +15,7 @@ public struct NavigationNode<Content: View, Successor: View>: View
 ### `init(content:onAppear:buildSuccessor:)`
 
 ``` swift
-public init(content: Content, onAppear: @escaping (Bool) -> Void, buildSuccessor: @escaping (PathComponentUpdate) -> Successor?)
+public init(content: Content, onAppear: @escaping (Bool) -> Void, buildSuccessor: @escaping (AnyScreen) -> Successor?)
 ```
 
 ## Properties

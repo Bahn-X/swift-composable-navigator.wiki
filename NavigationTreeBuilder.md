@@ -67,6 +67,24 @@ public static func buildBlock<ABuilder: PathBuilder, BBuilder: PathBuilder, CBui
 public static func buildBlock<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder, HBuilder: PathBuilder, IBuilder: PathBuilder, JBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder, _ h: HBuilder, _ i: IBuilder, _ j: JBuilder) -> _PathBuilder<EitherABCDEFGHIJ<ABuilder.Content, BBuilder.Content, CBuilder.Content, DBuilder.Content, EBuilder.Content, FBuilder.Content, GBuilder.Content, HBuilder.Content, IBuilder.Content, JBuilder.Content>>
 ```
 
+### `buildEither(first:)`
+
+``` swift
+public static func buildEither<P: PathBuilder>(first component: P) -> P
+```
+
+### `buildEither(second:)`
+
+``` swift
+public static func buildEither<P: PathBuilder>(second component: P) -> P
+```
+
+### `buildOptional(_:)`
+
+``` swift
+public static func buildOptional<P: PathBuilder>(_ component: P?) -> some PathBuilder
+```
+
 ### `buildBlock(_:)`
 
 <dl>

@@ -1,6 +1,6 @@
 # PathBuilder
 
-PathBuilders define how a navigation path is built
+PathBuilders define how a navigation path is built into a view hierarchy
 
 ``` swift
 public protocol PathBuilder
@@ -8,8 +8,8 @@ public protocol PathBuilder
 
 ## Requirements
 
-### build(path:​)
+### build(pathElement:​)
 
 ``` swift
-func build(path: PathComponentUpdate) -> Content?
+func build(pathElement: AnyScreen) -> Content?
 ```

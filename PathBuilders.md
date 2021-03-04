@@ -23,7 +23,12 @@ The .empty PathBuilder can be used as a stub value.
 ### `anyOf(_:_:)`
 
 ``` swift
-static func anyOf<A, B, ABuilder: PathBuilder, BBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder) -> _PathBuilder<EitherAB<A, B>> where ABuilder.Content == A, BBuilder.Content == B
+static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder) -> _PathBuilder<
+      EitherAB<
+        ABuilder.Content,
+        BBuilder.Content
+      >
+    >
 ```
 
 ``` swift
@@ -69,7 +74,13 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 ### `anyOf(_:_:_:)`
 
 ``` swift
-static func anyOf<A, B, C, ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder) -> _PathBuilder<EitherABC<A, B, C>> where ABuilder.Content == A, BBuilder.Content == B, CBuilder.Content == C
+static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder) -> _PathBuilder<
+      EitherABC<
+        ABuilder.Content,
+        BBuilder.Content,
+        CBuilder.Content
+      >
+    >
 ```
 
 ``` swift
@@ -115,7 +126,14 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 ### `anyOf(_:_:_:_:)`
 
 ``` swift
-static func anyOf<A, B, C, D, ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder) -> _PathBuilder<EitherABCD<A, B, C, D>> where ABuilder.Content == A, BBuilder.Content == B, CBuilder.Content == C, DBuilder.Content == D
+static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder) -> _PathBuilder<
+      EitherABCD<
+        ABuilder.Content,
+        BBuilder.Content,
+        CBuilder.Content,
+        DBuilder.Content
+      >
+    >
 ```
 
 ``` swift
@@ -161,7 +179,15 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 ### `anyOf(_:_:_:_:_:)`
 
 ``` swift
-static func anyOf<A, B, C, D, E, ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder) -> _PathBuilder<EitherABCDE<A, B, C, D, E>> where ABuilder.Content == A, BBuilder.Content == B, CBuilder.Content == C, DBuilder.Content == D, EBuilder.Content == E
+static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder) -> _PathBuilder<
+      EitherABCDE<
+        ABuilder.Content,
+        BBuilder.Content,
+        CBuilder.Content,
+        DBuilder.Content,
+        EBuilder.Content
+      >
+    >
 ```
 
 ``` swift
@@ -207,7 +233,16 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 ### `anyOf(_:_:_:_:_:_:)`
 
 ``` swift
-static func anyOf<A, B, C, D, E, F, ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder) -> _PathBuilder<EitherABCDEF<A, B, C, D, E, F>> where ABuilder.Content == A, BBuilder.Content == B, CBuilder.Content == C, DBuilder.Content == D, EBuilder.Content == E, FBuilder.Content == F
+static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder) -> _PathBuilder<
+      EitherABCDEF<
+        ABuilder.Content,
+        BBuilder.Content,
+        CBuilder.Content,
+        DBuilder.Content,
+        EBuilder.Content,
+        FBuilder.Content
+      >
+    >
 ```
 
 ``` swift
@@ -253,7 +288,17 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 ### `anyOf(_:_:_:_:_:_:_:)`
 
 ``` swift
-static func anyOf<A, B, C, D, E, F, G, ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder) -> _PathBuilder<EitherABCDEFG<A, B, C, D, E, F, G>> where ABuilder.Content == A, BBuilder.Content == B, CBuilder.Content == C, DBuilder.Content == D, EBuilder.Content == E, FBuilder.Content == F, GBuilder.Content == G
+static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder) -> _PathBuilder<
+      EitherABCDEFG<
+        ABuilder.Content,
+        BBuilder.Content,
+        CBuilder.Content,
+        DBuilder.Content,
+        EBuilder.Content,
+        FBuilder.Content,
+        GBuilder.Content
+      >
+    >
 ```
 
 ``` swift
@@ -299,7 +344,18 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 ### `anyOf(_:_:_:_:_:_:_:_:)`
 
 ``` swift
-static func anyOf<A, B, C, D, E, F, G, H, ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder, HBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder, _ h: HBuilder) -> _PathBuilder<EitherABCDEFGH<A, B, C, D, E, F, G, H>> where ABuilder.Content == A, BBuilder.Content == B, CBuilder.Content == C, DBuilder.Content == D, EBuilder.Content == E, FBuilder.Content == F, GBuilder.Content == G, HBuilder.Content == H
+static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder, HBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder, _ h: HBuilder) -> _PathBuilder<
+      EitherABCDEFGH<
+        ABuilder.Content,
+        BBuilder.Content,
+        CBuilder.Content,
+        DBuilder.Content,
+        EBuilder.Content,
+        FBuilder.Content,
+        GBuilder.Content,
+        HBuilder.Content
+      >
+    >
 ```
 
 ``` swift
@@ -345,7 +401,19 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 ### `anyOf(_:_:_:_:_:_:_:_:_:)`
 
 ``` swift
-static func anyOf<A, B, C, D, E, F, G, H, I, ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder, HBuilder: PathBuilder, IBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder, _ h: HBuilder, _ i: IBuilder) -> _PathBuilder<EitherABCDEFGHI<A, B, C, D, E, F, G, H, I>> where ABuilder.Content == A, BBuilder.Content == B, CBuilder.Content == C, DBuilder.Content == D, EBuilder.Content == E, FBuilder.Content == F, GBuilder.Content == G, HBuilder.Content == H, IBuilder.Content == I
+static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder, HBuilder: PathBuilder, IBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder, _ h: HBuilder, _ i: IBuilder) -> _PathBuilder<
+      EitherABCDEFGHI<
+        ABuilder.Content,
+        BBuilder.Content,
+        CBuilder.Content,
+        DBuilder.Content,
+        EBuilder.Content,
+        FBuilder.Content,
+        GBuilder.Content,
+        HBuilder.Content,
+        IBuilder.Content
+      >
+    >
 ```
 
 ``` swift
@@ -391,7 +459,20 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 ### `anyOf(_:_:_:_:_:_:_:_:_:_:)`
 
 ``` swift
-static func anyOf<A, B, C, D, E, F, G, H, I, J, ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder, HBuilder: PathBuilder, IBuilder: PathBuilder, JBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder, _ h: HBuilder, _ i: IBuilder, _ j: JBuilder) -> _PathBuilder<EitherABCDEFGHIJ<A, B, C, D, E, F, G, H, I, J>> where ABuilder.Content == A, BBuilder.Content == B, CBuilder.Content == C, DBuilder.Content == D, EBuilder.Content == E, FBuilder.Content == F, GBuilder.Content == G, HBuilder.Content == H, IBuilder.Content == I, JBuilder.Content == J
+static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder, HBuilder: PathBuilder, IBuilder: PathBuilder, JBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder, _ h: HBuilder, _ i: IBuilder, _ j: JBuilder) -> _PathBuilder<
+      EitherABCDEFGHIJ<
+        ABuilder.Content,
+        BBuilder.Content,
+        CBuilder.Content,
+        DBuilder.Content,
+        EBuilder.Content,
+        FBuilder.Content,
+        GBuilder.Content,
+        HBuilder.Content,
+        IBuilder.Content,
+        JBuilder.Content
+      >
+    >
 ```
 
 ``` swift
@@ -727,7 +808,7 @@ This is example basically states: Whatever path I get, the first element should 
 
 ### ⚠️ Warning ⚠️
 
-If you use a wildcard `PathBuilder` in as part of an anyOf `PathBuilder`, make sure it is the last one in the list. If it isn't, it will swallow all screens and the `PathBuilder`s listed after the wildcard will be ignored.
+If you use a wildcard `PathBuilder` in as part of an anyOf `PathBuilder`, make sure it is the last one in the list. If it isn't, it will swallow all screens and the `PathBuilder`s listed after the wildcard will be unreachable.
 
 #### Parameters
 

@@ -10,8 +10,8 @@ struct EmptyBuilder: PathBuilder
 
 ## Methods
 
-### `build(path:)`
+### `build(pathElement:)`
 
 ``` swift
-public func build(path: PathComponentUpdate) -> Never?
+public func build(pathElement: AnyScreen) -> Never?
 ```

@@ -29,15 +29,3 @@ let previous: IdentifiedScreen?
 ``` swift
 let current: IdentifiedScreen?
 ```
-
-### `empty`
-
-``` swift
-let empty
-```
-
-### `ignoringCurrent`
-
-``` swift
-var ignoringCurrent: PathComponentUpdate
-```
