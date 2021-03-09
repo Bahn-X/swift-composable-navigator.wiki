@@ -30,7 +30,7 @@ let url = URL(string: "scheme://name?flag&value=123")!
 
 let deeplink = Deeplink(
   url: url,
-  scheme: "scheme"
+  matching: "scheme"
 )
 
 deeplink.components == [
