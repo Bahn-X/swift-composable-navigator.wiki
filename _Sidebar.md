@@ -1,6 +1,7 @@
 <details>
 <summary>Types</summary>
 
+  - [AnyPathBuilder](./AnyPathBuilder)
   - [AnyScreen](./AnyScreen)
   - [Deeplink](./Deeplink)
   - [DeeplinkComponent](./DeeplinkComponent)

@@ -59,6 +59,8 @@
   - [EitherABCDEFGHIJ](./EitherABCDEFGHIJ):
     An either type, representing up to 10 different view types
   - [PathBuilders.EmptyBuilder](./PathBuilders_EmptyBuilder)
+  - [AnyPathBuilder](./AnyPathBuilder):
+    An erased path builder that erases the underlying Content to AnyView
   - [OnDismissView](./OnDismissView)
   - [PathBuilders.WildcardView](./PathBuilders_WildcardView):
     Wildcard View replaces the current path element with the passed wildcard, when it appears.
