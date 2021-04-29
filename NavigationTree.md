@@ -3,7 +3,7 @@
 `NavigationTree`s define all valid navigation paths in an application
 
 ``` swift
-public protocol NavigationTree: PathBuilder
+public protocol NavigationTree: PathBuilder 
 ```
 
 `NavigationTree`s compose `PathBuilder`s into a `NavigationTree`.
@@ -106,12 +106,183 @@ struct Tree: NavigationTree {
 
 [`PathBuilder`](./PathBuilder)
 
+## Default Implementations
+
+### `AnyOf(_:)`
+
+``` swift
+public func AnyOf<P: PathBuilder>(
+    @NavigationTreeBuilder _ builder: () -> P
+  ) -> P 
+```
+
+### `If(screen:else:)`
+
+``` swift
+public func If<S: Screen, IfBuilder: PathBuilder, Else: PathBuilder>(
+    @NavigationTreeBuilder screen pathBuilder: @escaping (S) -> IfBuilder,
+    @NavigationTreeBuilder else: () -> Else
+  ) -> _PathBuilder<EitherAB<IfBuilder.Content, Else.Content>> 
+```
+
+### `If(screen:)`
+
+``` swift
+public func If<S: Screen, IfBuilder: PathBuilder>(
+    @NavigationTreeBuilder screen pathBuilder: @escaping (S) -> IfBuilder
+  ) -> _PathBuilder<EitherAB<IfBuilder.Content, Never>> 
+```
+
+### `Empty()`
+
+``` swift
+public func Empty() -> PathBuilders.EmptyBuilder 
+```
+
+### `Screen(onAppear:content:nesting:)`
+
+``` swift
+public func Screen<
+    S: Screen,
+    Content: View,
+    Successor: PathBuilder
+  >(
+    onAppear: @escaping (Bool) -> Void = { _ in },
+    @ViewBuilder content build: @escaping (S) -> Content,
+    @NavigationTreeBuilder nesting: () -> Successor
+  ) -> _PathBuilder<NavigationNode<Content, Successor.Content>>
+```
+
+### `Screen(onAppear:content:)`
+
+``` swift
+public func Screen<S: Screen, Content: View>(
+    onAppear: @escaping (Bool) -> Void = { _ in },
+    @ViewBuilder content build: @escaping (S) -> Content
+  ) -> _PathBuilder<NavigationNode<Content, Never>> 
+```
+
+### `Screen(_:onAppear:content:nesting:)`
+
+``` swift
+public func Screen<
+    S: Screen,
+    Content: View,
+    Successor: PathBuilder
+  >(
+    _ type: S.Type,
+    onAppear: @escaping (Bool) -> Void = { _ in },
+    @ViewBuilder content build: @escaping () -> Content,
+    @NavigationTreeBuilder nesting: () -> Successor
+  ) -> _PathBuilder<NavigationNode<Content, Successor.Content>> 
+```
+
+### `Screen(_:onAppear:content:)`
+
+``` swift
+public func Screen<S: Screen, Content: View>(
+    _ type: S.Type,
+    onAppear: @escaping (Bool) -> Void = { _ in },
+    @ViewBuilder content build: @escaping () -> Content
+  ) -> _PathBuilder<NavigationNode<Content, Never>> 
+```
+
+### `Wildcard(screen:pathBuilder:)`
+
+Convenience wrapper around PathBuilders.wildcard. Replaces any screen with a predefined one.
+
+``` swift
+func Wildcard<
+    S: Screen,
+    ContentBuilder: PathBuilder
+  >(
+    screen: S,
+    pathBuilder: ContentBuilder
+  ) -> _PathBuilder<PathBuilders.WildcardView<ContentBuilder.Content, S>> 
+```
+
+Based on the example for the conditional `PathBuilder`, you might run into a situation in which your deeplink parser parses a navigation path that can only be handled by the homeScreenBuilder. This would lead to an empty application, which is unfortunate.
+
+To mitigate this problem, you can combine a conditional `PathBuilder` with a wildcard `PathBuilder`:
+
+``` swift
+.conditional(
+    either: .wildcard(
+        screen: HomeScreen(),
+        pathBuilder: HomeScreen.Builder(store: homeStore)
+    ),
+    or: wildcard(
+        screen: LoginScreen(),
+        loginScreen(store: loginStore)
+   ),
+    basedOn: { user.isLoggedIn }
+)
+```
+
+This is example basically states: Whatever path I get, the first element should be a defined screen.
+
+### ⚠️ Warning ⚠️
+
+If you use a wildcard `PathBuilder` in as part of an anyOf `PathBuilder`, make sure it is the last one in the list. If it isn't, it will swallow all screens and the `PathBuilder`s listed after the wildcard will be ignored.
+
+#### Parameters
+
+  - screen: The screen that replaces the current path element.
+  - pathBuilder: The `PathBuilder` used to build the altered path.
+
+### `build(pathElement:)`
+
+``` swift
+public func build(pathElement: AnyScreen) -> Builder.Content? 
+```
+
+### `IfLetStore(store:then:else:)`
+
+Convenience wrapper around PathBuilders.ifLetStore
+
+``` swift
+public func IfLetStore<
+    State: Equatable,
+    Action,
+    If,
+    Else,
+    IfBuilder: PathBuilder,
+    ElseBuilder: PathBuilder
+  >(
+    store: Store<State?, Action>,
+    @NavigationTreeBuilder then: @escaping (Store<State, Action>) -> IfBuilder,
+    @NavigationTreeBuilder else: () -> ElseBuilder
+  ) -> _PathBuilder<EitherAB<If, Else>> where IfBuilder.Content == If, ElseBuilder.Content == Else 
+```
+
+### `IfLetStore(store:then:)`
+
+Convenience wrapper around PathBuilders.ifLetStore
+
+``` swift
+public func IfLetStore<
+    State: Equatable,
+    Action,
+    If,
+    IfBuilder: PathBuilder
+  >(
+    store: Store<State?, Action>,
+    @NavigationTreeBuilder then: @escaping (Store<State, Action>) -> IfBuilder
+  ) -> _PathBuilder<EitherAB<If, Never>> where IfBuilder.Content == If 
+```
+
 ## Requirements
+
+### Builder
+
+``` swift
+associatedtype Builder: PathBuilder
+```
 
 ### builder
 
 ``` swift
-var builder: Builder
+@NavigationTreeBuilder var builder: Builder 
 ```
 
 ### Empty()
@@ -127,7 +298,15 @@ func Empty() -> PathBuilders.EmptyBuilder
 `PathBuilder` responsible of building a single screen. Adds a node to the navigation tree.
 
 ``` swift
-func Screen<S: Screen, Content: View, Successor: PathBuilder>(onAppear: @escaping (Bool) -> Void, content build: @escaping (S) -> Content, nesting: () -> Successor) -> _PathBuilder<NavigationNode<Content, Successor.Content>>
+func Screen<
+    S: Screen,
+    Content: View,
+    Successor: PathBuilder
+  >(
+    onAppear: @escaping (Bool) -> Void,
+    @ViewBuilder content build: @escaping (S) -> Content,
+    @NavigationTreeBuilder nesting: () -> Successor
+  ) -> _PathBuilder<NavigationNode<Content, Successor.Content>>
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element is of type HomeScreen.
@@ -161,7 +340,10 @@ The Home screen builder extracts `HomeScreen` instances from the navigation path
 `PathBuilder` responsible of building a single screen. Adds a node to the navigation tree.
 
 ``` swift
-func Screen<S: Screen, Content: View>(onAppear: @escaping (Bool) -> Void, content build: @escaping (S) -> Content) -> _PathBuilder<NavigationNode<Content, Never>>
+func Screen<S: Screen, Content: View>(
+    onAppear: @escaping (Bool) -> Void,
+    @ViewBuilder content build: @escaping (S) -> Content
+  ) -> _PathBuilder<NavigationNode<Content, Never>>
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element is of type `HomeScreen`.
@@ -193,7 +375,16 @@ The Home screen builder extracts `HomeScreen` instances from the navigation path
 `PathBuilder` responsible of building a single screen. Adds a node to the navigation tree.
 
 ``` swift
-func Screen<S: Screen, Content: View, Successor: PathBuilder>(_ type: S.Type, onAppear: @escaping (Bool) -> Void, content build: @escaping () -> Content, nesting: () -> Successor) -> _PathBuilder<NavigationNode<Content, Successor.Content>>
+func Screen<
+    S: Screen,
+    Content: View,
+    Successor: PathBuilder
+  >(
+    _ type: S.Type,
+    onAppear: @escaping (Bool) -> Void,
+    @ViewBuilder content build: @escaping () -> Content,
+    @NavigationTreeBuilder nesting: () -> Successor
+  ) -> _PathBuilder<NavigationNode<Content, Successor.Content>>
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element is of type `HomeScreen`.
@@ -227,7 +418,11 @@ The Home screen builder extracts `HomeScreen` instances from the navigation path
 `PathBuilder` responsible of building a single screen. Adds a node to the navigation tree.
 
 ``` swift
-func Screen<S: Screen, Content: View>(_ type: S.Type, onAppear: @escaping (Bool) -> Void, content build: @escaping () -> Content) -> _PathBuilder<NavigationNode<Content, Never>>
+func Screen<S: Screen, Content: View>(
+    _ type: S.Type,
+    onAppear: @escaping (Bool) -> Void,
+    @ViewBuilder content build: @escaping () -> Content
+  ) -> _PathBuilder<NavigationNode<Content, Never>>
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element is of type `HomeScreen`.
@@ -259,7 +454,10 @@ The Home screen builder extracts `HomeScreen` instances from the navigation path
 The if screen `PathBuilder` unwraps a screen, if the path element matches the screen type, and provides it to the `PathBuilder` defining closure.
 
 ``` swift
-func If<S: Screen, IfBuilder: PathBuilder, Else: PathBuilder>(screen pathBuilder: @escaping (S) -> IfBuilder, else: () -> Else) -> _PathBuilder<EitherAB<IfBuilder.Content, Else.Content>>
+func If<S: Screen, IfBuilder: PathBuilder, Else: PathBuilder>(
+    @NavigationTreeBuilder screen pathBuilder: @escaping (S) -> IfBuilder,
+    @NavigationTreeBuilder else: () -> Else
+  ) -> _PathBuilder<EitherAB<IfBuilder.Content, Else.Content>>
 ```
 
 ### Example
@@ -285,7 +483,9 @@ struct Tree: NavigationTree {
 The if screen `PathBuilder` unwraps a screen, if the path element matches the screen type, and provides it to the `PathBuilder` defining closure.
 
 ``` swift
-func If<S: Screen, IfBuilder: PathBuilder>(screen pathBuilder: @escaping (S) -> IfBuilder) -> _PathBuilder<EitherAB<IfBuilder.Content, Never>>
+func If<S: Screen, IfBuilder: PathBuilder>(
+    @NavigationTreeBuilder screen pathBuilder: @escaping (S) -> IfBuilder
+  ) -> _PathBuilder<EitherAB<IfBuilder.Content, Never>>
 ```
 
 ### Example
@@ -309,7 +509,13 @@ struct Tree: NavigationTree {
 Wildcard `PathBuilder`s replace any screen with a predefined one.
 
 ``` swift
-func Wildcard<S: Screen, ContentBuilder: PathBuilder>(screen: S, pathBuilder: ContentBuilder) -> _PathBuilder<PathBuilders.WildcardView<ContentBuilder.Content, S>>
+func Wildcard<
+    S: Screen,
+    ContentBuilder: PathBuilder
+  >(
+    screen: S,
+    pathBuilder: ContentBuilder
+  ) -> _PathBuilder<PathBuilders.WildcardView<ContentBuilder.Content, S>>
 ```
 
 Based on the example for the conditional `PathBuilder`, you might run into a situation in which your deeplink parser parses a navigation path that can only be handled by the homeScreenBuilder. This would lead to an empty application, which is unfortunate.
@@ -352,7 +558,7 @@ If you use a Wildcard, make sure it is the last one in the list. If it isn't, it
 Convenience wrapper around a `NavigationTreeBuilder`. Similar to SwiftUI's `Group:​ View`.
 
 ``` swift
-func AnyOf<P: PathBuilder>(_ builder: () -> P) -> P
+func AnyOf<P: PathBuilder>(@NavigationTreeBuilder _ builder: () -> P) -> P
 ```
 
 If you ever run into the situation, that your `NavigationTree` has more than 10 entrypoints, you can use AnyOf to circumvent the fact that `NavigationTreeBuilder` cannot combine more than 10 PathBuilders.

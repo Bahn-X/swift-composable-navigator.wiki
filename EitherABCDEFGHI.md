@@ -3,7 +3,7 @@
 An either type, representing up to 9 different view types
 
 ``` swift
-public enum EitherABCDEFGHI<A: View, B: View, C: View, D: View, E: View, F: View, G: View, H: View, I: View>
+public enum EitherABCDEFGHI<A: View, B: View, C: View, D: View, E: View, F: View, G: View, H: View, I: View>: View 
 ```
 
 ## Inheritance
@@ -15,55 +15,55 @@ public enum EitherABCDEFGHI<A: View, B: View, C: View, D: View, E: View, F: View
 ### `a`
 
 ``` swift
-case a(: A)
+case a(A)
 ```
 
 ### `b`
 
 ``` swift
-case b(: B)
+case b(B)
 ```
 
 ### `c`
 
 ``` swift
-case c(: C)
+case c(C)
 ```
 
 ### `d`
 
 ``` swift
-case d(: D)
+case d(D)
 ```
 
 ### `e`
 
 ``` swift
-case e(: E)
+case e(E)
 ```
 
 ### `f`
 
 ``` swift
-case f(: F)
+case f(F)
 ```
 
 ### `g`
 
 ``` swift
-case g(: G)
+case g(G)
 ```
 
 ### `h`
 
 ``` swift
-case h(: H)
+case h(H)
 ```
 
 ### `i`
 
 ``` swift
-case i(: I)
+case i(I)
 ```
 
 ## Properties
@@ -71,5 +71,5 @@ case i(: I)
 ### `body`
 
 ``` swift
-var body: some View
+public var body: some View 
 ```

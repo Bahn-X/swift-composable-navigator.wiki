@@ -3,7 +3,7 @@
 First class representation of a URL path component
 
 ``` swift
-public struct DeeplinkComponent: Hashable
+public struct DeeplinkComponent: Hashable 
 ```
 
 # Example
@@ -30,7 +30,7 @@ DeeplinkComponent(
 Initialise a deeplink component from a URL
 
 ``` swift
-public init?(url: URL)
+public init?(url: URL) 
 ```
 
 ### Example
@@ -49,7 +49,7 @@ DeeplinkComponent(
 ### `init(name:arguments:)`
 
 ``` swift
-public init(name: String, arguments: [String: Argument]? = nil)
+public init(name: String, arguments: [String: Argument]? = nil) 
 ```
 
 ## Properties
@@ -57,11 +57,11 @@ public init(name: String, arguments: [String: Argument]? = nil)
 ### `name`
 
 ``` swift
-let name: String
+public let name: String
 ```
 
 ### `arguments`
 
 ``` swift
-let arguments: [String: Argument]?
+public let arguments: [String: Argument]?
 ```

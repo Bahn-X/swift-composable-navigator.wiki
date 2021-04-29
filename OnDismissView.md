@@ -1,7 +1,7 @@
 # OnDismissView
 
 ``` swift
-public struct OnDismissView<Content: View>: View
+public struct OnDismissView<Content: View>: View 
 ```
 
 ## Inheritance
@@ -13,5 +13,5 @@ public struct OnDismissView<Content: View>: View
 ### `body`
 
 ``` swift
-var body: some View
+public var body: some View 
 ```

@@ -3,7 +3,7 @@
 An either type, representing up to 3 different view types
 
 ``` swift
-public enum EitherABC<A: View, B: View, C: View>
+public enum EitherABC<A: View, B: View, C: View>: View 
 ```
 
 ## Inheritance
@@ -15,19 +15,19 @@ public enum EitherABC<A: View, B: View, C: View>
 ### `a`
 
 ``` swift
-case a(: A)
+case a(A)
 ```
 
 ### `b`
 
 ``` swift
-case b(: B)
+case b(B)
 ```
 
 ### `c`
 
 ``` swift
-case c(: C)
+case c(C)
 ```
 
 ## Properties
@@ -35,5 +35,5 @@ case c(: C)
 ### `body`
 
 ``` swift
-var body: some View
+public var body: some View 
 ```

@@ -3,7 +3,7 @@
 An identified representation of a `Screen` in a navigation path
 
 ``` swift
-public struct IdentifiedScreen: Hashable, Identifiable
+public struct IdentifiedScreen: Hashable, Identifiable 
 ```
 
 ## Inheritance
@@ -15,13 +15,13 @@ public struct IdentifiedScreen: Hashable, Identifiable
 ### `init(id:content:hasAppeared:)`
 
 ``` swift
-public init(id: ScreenID, content: AnyScreen, hasAppeared: Bool)
+public init(id: ScreenID, content: AnyScreen, hasAppeared: Bool) 
 ```
 
 ### `init(id:content:hasAppeared:)`
 
 ``` swift
-public init<S: Screen>(id: ScreenID, content: S, hasAppeared: Bool)
+public init<S: Screen>(id: ScreenID, content: S, hasAppeared: Bool) 
 ```
 
 ## Properties
@@ -29,17 +29,17 @@ public init<S: Screen>(id: ScreenID, content: S, hasAppeared: Bool)
 ### `id`
 
 ``` swift
-let id: ScreenID
+public let id: ScreenID
 ```
 
 ### `content`
 
 ``` swift
-let content: AnyScreen
+public let content: AnyScreen
 ```
 
 ### `hasAppeared`
 
 ``` swift
-var hasAppeared: Bool
+public var hasAppeared: Bool
 ```

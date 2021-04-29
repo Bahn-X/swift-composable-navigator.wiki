@@ -3,7 +3,7 @@
 Defines how a screen is presented
 
 ``` swift
-public enum ScreenPresentationStyle
+public enum ScreenPresentationStyle: Hashable 
 ```
 
 ## Inheritance

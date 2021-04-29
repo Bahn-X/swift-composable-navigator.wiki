@@ -1,7 +1,7 @@
 # PathUpdate
 
 ``` swift
-public struct PathUpdate: Equatable
+public struct PathUpdate: Equatable 
 ```
 
 ## Inheritance
@@ -13,13 +13,13 @@ public struct PathUpdate: Equatable
 ### `previous`
 
 ``` swift
-let previous: [IdentifiedScreen]
+public let previous: [IdentifiedScreen]
 ```
 
 ### `current`
 
 ``` swift
-let current: [IdentifiedScreen]
+public let current: [IdentifiedScreen]
 ```
 
 ## Methods
@@ -27,11 +27,11 @@ let current: [IdentifiedScreen]
 ### `component(for:)`
 
 ``` swift
-public func component(for id: ScreenID) -> PathComponentUpdate
+public func component(for id: ScreenID) -> PathComponentUpdate 
 ```
 
 ### `successor(of:)`
 
 ``` swift
-public func successor(of id: ScreenID) -> PathComponentUpdate
+public func successor(of id: ScreenID) -> PathComponentUpdate 
 ```

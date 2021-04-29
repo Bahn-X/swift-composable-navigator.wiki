@@ -1,7 +1,7 @@
 # DeeplinkComponent.Argument
 
 ``` swift
-public enum Argument
+public enum Argument: Hashable 
 ```
 
 ## Inheritance
@@ -19,5 +19,5 @@ case flag
 ### `value`
 
 ``` swift
-case value(: String)
+case value(String)
 ```

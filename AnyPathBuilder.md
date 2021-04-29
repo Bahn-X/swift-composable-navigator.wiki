@@ -3,7 +3,7 @@
 An erased path builder that erases the underlying Content to AnyView
 
 ``` swift
-public struct AnyPathBuilder: PathBuilder
+public struct AnyPathBuilder: PathBuilder 
 ```
 
 ## Inheritance
@@ -17,7 +17,7 @@ public struct AnyPathBuilder: PathBuilder
 Erases the passed PathBuilder's Content to AnyView, if it builds the passed PathElement
 
 ``` swift
-public init<Erased: PathBuilder>(erasing: Erased)
+public init<Erased: PathBuilder>(erasing: Erased) 
 ```
 
 ## Methods
@@ -25,5 +25,5 @@ public init<Erased: PathBuilder>(erasing: Erased)
 ### `build(pathElement:)`
 
 ``` swift
-public func build(pathElement: AnyScreen) -> AnyView?
+public func build(pathElement: AnyScreen) -> AnyView? 
 ```

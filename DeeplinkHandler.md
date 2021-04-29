@@ -3,7 +3,7 @@
 Handles deeplinks by building the navigation path based on a deeplink and replacing the current navigation path
 
 ``` swift
-public struct DeeplinkHandler
+public struct DeeplinkHandler 
 ```
 
 ## Initializers
@@ -11,7 +11,7 @@ public struct DeeplinkHandler
 ### `init(navigator:parser:)`
 
 ``` swift
-public init(navigator: Navigator, parser: DeeplinkParser)
+public init(navigator: Navigator, parser: DeeplinkParser) 
 ```
 
 ## Methods
@@ -19,5 +19,5 @@ public init(navigator: Navigator, parser: DeeplinkParser)
 ### `handle(deeplink:)`
 
 ``` swift
-public func handle(deeplink: Deeplink)
+public func handle(deeplink: Deeplink) 
 ```

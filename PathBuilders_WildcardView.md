@@ -3,7 +3,7 @@
 Wildcard View replaces the current path element with the passed wildcard, when it appears.
 
 ``` swift
-struct WildcardView<Content: View, Wildcard: Screen>: View
+struct WildcardView<Content: View, Wildcard: Screen>: View 
 ```
 
 > 
@@ -17,13 +17,13 @@ struct WildcardView<Content: View, Wildcard: Screen>: View
 ### `navigator`
 
 ``` swift
-var navigator
+@Environment(\.navigator) var navigator
 ```
 
 ### `id`
 
 ``` swift
-var id
+@Environment(\.currentScreenID) var id
 ```
 
 ### `wildcard`
@@ -41,5 +41,5 @@ let content: Content
 ### `body`
 
 ``` swift
-var body: some View
+public var body: some View 
 ```

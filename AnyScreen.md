@@ -3,7 +3,7 @@
 Type-erased representation of `Screen` objects
 
 ``` swift
-public struct AnyScreen: Hashable, Screen
+public struct AnyScreen: Hashable, Screen 
 ```
 
 ## Inheritance
@@ -15,7 +15,7 @@ public struct AnyScreen: Hashable, Screen
 ### `init(_:)`
 
 ``` swift
-public init<S: Screen>(_ route: S)
+public init<S: Screen>(_ route: S) 
 ```
 
 ## Properties
@@ -23,7 +23,7 @@ public init<S: Screen>(_ route: S)
 ### `presentationStyle`
 
 ``` swift
-let presentationStyle: ScreenPresentationStyle
+public let presentationStyle: ScreenPresentationStyle
 ```
 
 ## Methods
@@ -31,11 +31,11 @@ let presentationStyle: ScreenPresentationStyle
 ### `unwrap()`
 
 ``` swift
-public func unwrap<S: Screen>() -> S?
+public func unwrap<S: Screen>() -> S? 
 ```
 
 ### `` `is`(_:) ``
 
 ``` swift
-public func `is`<S: Screen>(_ screenType: S.Type) -> Bool
+public func `is`<S: Screen>(_ screenType: S.Type) -> Bool 
 ```

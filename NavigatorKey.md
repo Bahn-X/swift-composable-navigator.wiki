@@ -3,7 +3,7 @@
 EnvironmentKey identifying the `Navigator` allowing navigation path mutations
 
 ``` swift
-public enum NavigatorKey
+public enum NavigatorKey: EnvironmentKey 
 ```
 
 ## Inheritance
@@ -15,5 +15,5 @@ public enum NavigatorKey
 ### `defaultValue`
 
 ``` swift
-let defaultValue: Navigator = .stub
+public static let defaultValue: Navigator = .stub
 ```

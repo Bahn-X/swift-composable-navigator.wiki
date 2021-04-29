@@ -3,7 +3,7 @@
 Convenience type to define PathBuilders based on a build closure
 
 ``` swift
-public struct _PathBuilder<Content: View>: PathBuilder
+public struct _PathBuilder<Content: View>: PathBuilder 
 ```
 
 ## Inheritance
@@ -15,7 +15,7 @@ public struct _PathBuilder<Content: View>: PathBuilder
 ### `init(_:)`
 
 ``` swift
-public init(_ buildPathElement: @escaping (AnyScreen) -> Content?)
+public init(_ buildPathElement: @escaping (AnyScreen) -> Content?) 
 ```
 
 ## Methods
@@ -23,5 +23,5 @@ public init(_ buildPathElement: @escaping (AnyScreen) -> Content?)
 ### `build(pathElement:)`
 
 ``` swift
-public func build(pathElement: AnyScreen) -> Content?
+public func build(pathElement: AnyScreen) -> Content? 
 ```

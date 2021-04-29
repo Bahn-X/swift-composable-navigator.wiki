@@ -3,7 +3,7 @@
 Namespace enum for all available PathBuilders
 
 ``` swift
-public enum PathBuilders
+public enum PathBuilders 
 ```
 
 ## Properties
@@ -13,7 +13,7 @@ public enum PathBuilders
 The empty `PathBuilder` does not build any screen and just returns nil for all screens.
 
 ``` swift
-var empty: EmptyBuilder
+static var empty: EmptyBuilder 
 ```
 
 The .empty PathBuilder can be used as a stub value.
@@ -22,8 +22,16 @@ The .empty PathBuilder can be used as a stub value.
 
 ### `anyOf(_:_:)`
 
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+
 ``` swift
-static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder) -> _PathBuilder<
+static func anyOf<
+    ABuilder: PathBuilder,
+    BBuilder: PathBuilder
+  >(
+    _ a: ABuilder,
+    _ b: BBuilder
+  ) -> _PathBuilder<
       EitherAB<
         ABuilder.Content,
         BBuilder.Content
@@ -41,8 +49,6 @@ static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder>(_ a: ABuilder, _
 )
 ...
 ```
-
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
 Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
@@ -73,8 +79,18 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 
 ### `anyOf(_:_:_:)`
 
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+
 ``` swift
-static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder) -> _PathBuilder<
+static func anyOf<
+    ABuilder: PathBuilder,
+    BBuilder: PathBuilder,
+    CBuilder: PathBuilder
+  >(
+    _ a: ABuilder,
+    _ b: BBuilder,
+    _ c: CBuilder
+  ) -> _PathBuilder<
       EitherABC<
         ABuilder.Content,
         BBuilder.Content,
@@ -93,8 +109,6 @@ static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBu
 )
 ...
 ```
-
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
 Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
@@ -125,8 +139,20 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 
 ### `anyOf(_:_:_:_:)`
 
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+
 ``` swift
-static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder) -> _PathBuilder<
+static func anyOf<
+    ABuilder: PathBuilder,
+    BBuilder: PathBuilder,
+    CBuilder: PathBuilder,
+    DBuilder: PathBuilder
+  >(
+    _ a: ABuilder,
+    _ b: BBuilder,
+    _ c: CBuilder,
+    _ d: DBuilder
+  ) -> _PathBuilder<
       EitherABCD<
         ABuilder.Content,
         BBuilder.Content,
@@ -146,8 +172,6 @@ static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBu
 )
 ...
 ```
-
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
 Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
@@ -178,8 +202,22 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 
 ### `anyOf(_:_:_:_:_:)`
 
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+
 ``` swift
-static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder) -> _PathBuilder<
+static func anyOf<
+    ABuilder: PathBuilder,
+    BBuilder: PathBuilder,
+    CBuilder: PathBuilder,
+    DBuilder: PathBuilder,
+    EBuilder: PathBuilder
+  >(
+    _ a: ABuilder,
+    _ b: BBuilder,
+    _ c: CBuilder,
+    _ d: DBuilder,
+    _ e: EBuilder
+  ) -> _PathBuilder<
       EitherABCDE<
         ABuilder.Content,
         BBuilder.Content,
@@ -200,8 +238,6 @@ static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBu
 )
 ...
 ```
-
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
 Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
@@ -232,8 +268,24 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 
 ### `anyOf(_:_:_:_:_:_:)`
 
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+
 ``` swift
-static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder) -> _PathBuilder<
+static func anyOf<
+    ABuilder: PathBuilder,
+    BBuilder: PathBuilder,
+    CBuilder: PathBuilder,
+    DBuilder: PathBuilder,
+    EBuilder: PathBuilder,
+    FBuilder: PathBuilder
+  >(
+    _ a: ABuilder,
+    _ b: BBuilder,
+    _ c: CBuilder,
+    _ d: DBuilder,
+    _ e: EBuilder,
+    _ f: FBuilder
+  ) -> _PathBuilder<
       EitherABCDEF<
         ABuilder.Content,
         BBuilder.Content,
@@ -255,8 +307,6 @@ static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBu
 )
 ...
 ```
-
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
 Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
@@ -287,8 +337,26 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 
 ### `anyOf(_:_:_:_:_:_:_:)`
 
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+
 ``` swift
-static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder) -> _PathBuilder<
+static func anyOf<
+    ABuilder: PathBuilder,
+    BBuilder: PathBuilder,
+    CBuilder: PathBuilder,
+    DBuilder: PathBuilder,
+    EBuilder: PathBuilder,
+    FBuilder: PathBuilder,
+    GBuilder: PathBuilder
+  >(
+    _ a: ABuilder,
+    _ b: BBuilder,
+    _ c: CBuilder,
+    _ d: DBuilder,
+    _ e: EBuilder,
+    _ f: FBuilder,
+    _ g: GBuilder
+  ) -> _PathBuilder<
       EitherABCDEFG<
         ABuilder.Content,
         BBuilder.Content,
@@ -311,8 +379,6 @@ static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBu
 )
 ...
 ```
-
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
 Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
@@ -343,8 +409,28 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 
 ### `anyOf(_:_:_:_:_:_:_:_:)`
 
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+
 ``` swift
-static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder, HBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder, _ h: HBuilder) -> _PathBuilder<
+static func anyOf<
+    ABuilder: PathBuilder,
+    BBuilder: PathBuilder,
+    CBuilder: PathBuilder,
+    DBuilder: PathBuilder,
+    EBuilder: PathBuilder,
+    FBuilder: PathBuilder,
+    GBuilder: PathBuilder,
+    HBuilder: PathBuilder
+  >(
+    _ a: ABuilder,
+    _ b: BBuilder,
+    _ c: CBuilder,
+    _ d: DBuilder,
+    _ e: EBuilder,
+    _ f: FBuilder,
+    _ g: GBuilder,
+    _ h: HBuilder
+  ) -> _PathBuilder<
       EitherABCDEFGH<
         ABuilder.Content,
         BBuilder.Content,
@@ -368,8 +454,6 @@ static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBu
 )
 ...
 ```
-
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
 Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
@@ -400,8 +484,30 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 
 ### `anyOf(_:_:_:_:_:_:_:_:_:)`
 
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+
 ``` swift
-static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder, HBuilder: PathBuilder, IBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder, _ h: HBuilder, _ i: IBuilder) -> _PathBuilder<
+static func anyOf<
+    ABuilder: PathBuilder,
+    BBuilder: PathBuilder,
+    CBuilder: PathBuilder,
+    DBuilder: PathBuilder,
+    EBuilder: PathBuilder,
+    FBuilder: PathBuilder,
+    GBuilder: PathBuilder,
+    HBuilder: PathBuilder,
+    IBuilder: PathBuilder
+  >(
+    _ a: ABuilder,
+    _ b: BBuilder,
+    _ c: CBuilder,
+    _ d: DBuilder,
+    _ e: EBuilder,
+    _ f: FBuilder,
+    _ g: GBuilder,
+    _ h: HBuilder,
+    _ i: IBuilder
+  ) -> _PathBuilder<
       EitherABCDEFGHI<
         ABuilder.Content,
         BBuilder.Content,
@@ -426,8 +532,6 @@ static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBu
 )
 ...
 ```
-
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
 Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
@@ -458,8 +562,32 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 
 ### `anyOf(_:_:_:_:_:_:_:_:_:_:)`
 
+If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
+
 ``` swift
-static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBuilder, DBuilder: PathBuilder, EBuilder: PathBuilder, FBuilder: PathBuilder, GBuilder: PathBuilder, HBuilder: PathBuilder, IBuilder: PathBuilder, JBuilder: PathBuilder>(_ a: ABuilder, _ b: BBuilder, _ c: CBuilder, _ d: DBuilder, _ e: EBuilder, _ f: FBuilder, _ g: GBuilder, _ h: HBuilder, _ i: IBuilder, _ j: JBuilder) -> _PathBuilder<
+static func anyOf<
+    ABuilder: PathBuilder,
+    BBuilder: PathBuilder,
+    CBuilder: PathBuilder,
+    DBuilder: PathBuilder,
+    EBuilder: PathBuilder,
+    FBuilder: PathBuilder,
+    GBuilder: PathBuilder,
+    HBuilder: PathBuilder,
+    IBuilder: PathBuilder,
+    JBuilder: PathBuilder
+  >(
+    _ a: ABuilder,
+    _ b: BBuilder,
+    _ c: CBuilder,
+    _ d: DBuilder,
+    _ e: EBuilder,
+    _ f: FBuilder,
+    _ g: GBuilder,
+    _ h: HBuilder,
+    _ i: IBuilder,
+    _ j: JBuilder
+  ) -> _PathBuilder<
       EitherABCDEFGHIJ<
         ABuilder.Content,
         BBuilder.Content,
@@ -485,8 +613,6 @@ static func anyOf<ABuilder: PathBuilder, BBuilder: PathBuilder, CBuilder: PathBu
 )
 ...
 ```
-
-If a screen can have more than one possible successor, the AnyOf `PathBuilder` allows to branch out. In the example, the Home Screen can either route to the Settings or the Detail screen. We express these two possible navigation paths by passing an anyOf `PathBuilder` as a `nesting` argument.
 
 Read AnyOf `PathBuilder`s as "any of the listed `PathBuilder` builds the path". Given our example, the settings and the detail screen can follow after the home screen. AnyOf allows us to branch out in this case. The resulting app navigation tree would be:
 
@@ -520,7 +646,10 @@ Keep in mind, that the order of the listed `PathBuilder`s matters. The first `Pa
 The if `PathBuilder` controls which `PathBuilder` is reponsible for building the navigation path based on condition.
 
 ``` swift
-static func `if`<If: PathBuilder>(_ condition: @escaping () -> Bool, then builder: If) -> _PathBuilder<EitherAB<If.Content, Never>>
+static func `if`<If: PathBuilder>(
+    _ condition: @escaping () -> Bool,
+    then builder: If
+  ) -> _PathBuilder<EitherAB<If.Content, Never>> 
 ```
 
 In some cases, you want to make sure that the user will never be able to reach certain parts of your application. For example, you might want to show a login screen as long the user hasn't logged in. For these cases, you can use a conditional `PathBuilder`s.
@@ -546,7 +675,11 @@ The example here would never built navigation paths using the HomeScreen.Builder
 The if `PathBuilder` controls which `PathBuilder` is reponsible for building the navigation path based on condition.
 
 ``` swift
-static func `if`<If: PathBuilder, Else: PathBuilder>(_ condition: @escaping () -> Bool, then thenBuilder: If, else elseBuilder: Else) -> _PathBuilder<EitherAB<If.Content, Else.Content>>
+static func `if`<If: PathBuilder, Else: PathBuilder>(
+    _ condition: @escaping () -> Bool,
+    then thenBuilder: If,
+    else elseBuilder: Else
+  ) -> _PathBuilder<EitherAB<If.Content, Else.Content>> 
 ```
 
 In some cases, you want to make sure that the user will never be able to reach certain parts of your application. For example, you might want to show a login screen as long the user hasn't logged in. For these cases, you can use a conditional `PathBuilder`s.
@@ -574,7 +707,11 @@ The example here would never built navigation paths using the HomeScreen.Builder
 The ifLet `PathBuilder` unwraps an optional value and provides it to the `PathBuilder` defining closure.
 
 ``` swift
-static func `if`<LetContent, If: PathBuilder, Else: PathBuilder>(`let`: @escaping () -> LetContent?, then: @escaping (LetContent) -> If, else: Else) -> _PathBuilder<EitherAB<If.Content, Else.Content>>
+static func `if`<LetContent, If: PathBuilder, Else: PathBuilder>(
+    `let`: @escaping () -> LetContent?,
+    then: @escaping (LetContent) -> If,
+    else: Else
+  ) -> _PathBuilder<EitherAB<If.Content, Else.Content>> 
 ```
 
 ### Example
@@ -600,7 +737,10 @@ static func `if`<LetContent, If: PathBuilder, Else: PathBuilder>(`let`: @escapin
 The ifLet `PathBuilder` unwraps an optional value and provides it to the `PathBuilder` defining closure.
 
 ``` swift
-static func `if`<LetContent, If: PathBuilder>(`let`: @escaping () -> LetContent?, then: @escaping (LetContent) -> If) -> _PathBuilder<EitherAB<If.Content, Never>>
+static func `if`<LetContent, If: PathBuilder>(
+    `let`: @escaping () -> LetContent?,
+    then: @escaping (LetContent) -> If
+  ) -> _PathBuilder<EitherAB<If.Content, Never>> 
 ```
 
 ### Example
@@ -625,7 +765,10 @@ static func `if`<LetContent, If: PathBuilder>(`let`: @escaping () -> LetContent?
 The if screen `PathBuilder` unwraps a screen, if the path element matches the screen type, and provides it to the `PathBuilder` defining closure.
 
 ``` swift
-static func `if`<S: Screen, If: PathBuilder, Else: PathBuilder>(screen pathBuilder: @escaping (S) -> If, else: Else) -> _PathBuilder<EitherAB<If.Content, Else.Content>>
+static func `if`<S: Screen, If: PathBuilder, Else: PathBuilder>(
+    screen pathBuilder: @escaping (S) -> If,
+    else: Else
+  ) -> _PathBuilder<EitherAB<If.Content, Else.Content>> 
 ```
 
 ``` swift
@@ -647,7 +790,9 @@ static func `if`<S: Screen, If: PathBuilder, Else: PathBuilder>(screen pathBuild
 The if screen `PathBuilder` unwraps a screen, if the path element matches the screen type, and provides it to the `PathBuilder` defining closure.
 
 ``` swift
-static func `if`<S: Screen, If: PathBuilder>(screen pathBuilder: @escaping (S) -> If) -> _PathBuilder<EitherAB<If.Content, Never>>
+static func `if`<S: Screen, If: PathBuilder>(
+    screen pathBuilder: @escaping (S) -> If
+  ) -> _PathBuilder<EitherAB<If.Content, Never>> 
 ```
 
 ``` swift
@@ -667,7 +812,15 @@ static func `if`<S: Screen, If: PathBuilder>(screen pathBuilder: @escaping (S) -
 PathBuilder responsible for a single screen.
 
 ``` swift
-static func screen<S: Screen, Content: View, Successor: PathBuilder>(onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping (S) -> Content, nesting: Successor) -> _PathBuilder<NavigationNode<Content, Successor.Content>>
+static func screen<
+    S: Screen,
+    Content: View,
+    Successor: PathBuilder
+  >(
+    onAppear: @escaping (Bool) -> Void = { _ in },
+    @ViewBuilder content build: @escaping (S) -> Content,
+    nesting: Successor
+  ) -> _PathBuilder<NavigationNode<Content, Successor.Content>> 
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
@@ -696,7 +849,10 @@ The Home screen builder extracts `HomeScreen` instances from the navigation path
 PathBuilder responsible for a single screen.
 
 ``` swift
-static func screen<S: Screen, Content: View>(onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping (S) -> Content) -> _PathBuilder<NavigationNode<Content, Never>>
+static func screen<S: Screen, Content: View>(
+    onAppear: @escaping (Bool) -> Void = { _ in },
+    @ViewBuilder content build: @escaping (S) -> Content
+  ) -> _PathBuilder<NavigationNode<Content, Never>> 
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
@@ -723,7 +879,16 @@ The Home screen builder extracts `HomeScreen` instances from the navigation path
 Creates a `PathBuilder` responsible for a single screen.
 
 ``` swift
-static func screen<S: Screen, Content: View, Successor: PathBuilder>(_ type: S.Type, onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping () -> Content, nesting: Successor) -> _PathBuilder<NavigationNode<Content, Successor.Content>>
+static func screen<
+    S: Screen,
+    Content: View,
+    Successor: PathBuilder
+  >(
+    _ type: S.Type,
+    onAppear: @escaping (Bool) -> Void = { _ in },
+    @ViewBuilder content build: @escaping () -> Content,
+    nesting: Successor
+  ) -> _PathBuilder<NavigationNode<Content, Successor.Content>> 
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
@@ -754,7 +919,11 @@ The Home screen builder extracts `HomeScreen` instances from the navigation path
 PathBuilder responsible for a single screen.
 
 ``` swift
-static func screen<S: Screen, Content: View>(_ type: S.Type, onAppear: @escaping (Bool) -> Void = { _ in }, content build: @escaping () -> Content) -> _PathBuilder<NavigationNode<Content, Never>>
+static func screen<S: Screen, Content: View>(
+    _ type: S.Type,
+    onAppear: @escaping (Bool) -> Void = { _ in },
+    @ViewBuilder content build: @escaping () -> Content
+  ) -> _PathBuilder<NavigationNode<Content, Never>> 
 ```
 
 The screen `PathBuilder` describes how a single screen is built.  The content closure is only called if the path element's content of type HomeScreen.
@@ -783,7 +952,14 @@ The Home screen builder extracts `HomeScreen` instances from the navigation path
 Wildcard `PathBuilder`s replace any screen with a predefined one.
 
 ``` swift
-static func wildcard<S: Screen, ContentBuilder: PathBuilder, Content>(screen: S, pathBuilder: ContentBuilder) -> _PathBuilder<WildcardView<Content, S>> where ContentBuilder.Content == Content
+static func wildcard<
+    S: Screen,
+    ContentBuilder: PathBuilder,
+    Content
+  >(
+    screen: S,
+    pathBuilder: ContentBuilder
+  ) -> _PathBuilder<WildcardView<Content, S>> where ContentBuilder.Content == Content 
 ```
 
 Based on the example for the conditional `PathBuilder`, you might run into a situation in which your deeplink parser parses a navigation path that can only be handled by the homeScreenBuilder. This would lead to an empty application, which is unfortunate.
@@ -820,7 +996,18 @@ If you use a wildcard `PathBuilder` in as part of an anyOf `PathBuilder`, make s
 A `PathBuilder` that safely unwraps a store of optional state in order to show one of two views.
 
 ``` swift
-static func ifLetStore<State: Equatable, Action, If, Else, IfBuilder: PathBuilder, ElseBuilder: PathBuilder>(store: Store<State?, Action>, then: @escaping (Store<State, Action>) -> IfBuilder, else: ElseBuilder) -> _PathBuilder<EitherAB<If, Else>> where IfBuilder.Content == If, ElseBuilder.Content == Else
+static func ifLetStore<
+    State: Equatable,
+    Action,
+    If,
+    Else,
+    IfBuilder: PathBuilder,
+    ElseBuilder: PathBuilder
+  >(
+    store: Store<State?, Action>,
+    then: @escaping (Store<State, Action>) -> IfBuilder,
+    else: ElseBuilder
+  ) -> _PathBuilder<EitherAB<If, Else>> where IfBuilder.Content == If, ElseBuilder.Content == Else 
 ```
 
 When the underlying state is non-`nil`, the `then` closure will be performed with a `Store` that
@@ -845,7 +1032,15 @@ PathBuilders.ifLetStore(
 A `PathBuilder` that safely unwraps a store of optional state in order to show one of two views.
 
 ``` swift
-static func ifLetStore<State: Equatable, Action, If, IfBuilder: PathBuilder>(store: Store<State?, Action>, then: @escaping (Store<State, Action>) -> IfBuilder) -> _PathBuilder<EitherAB<If, Never>> where IfBuilder.Content == If
+static func ifLetStore<
+    State: Equatable,
+    Action,
+    If,
+    IfBuilder: PathBuilder
+  >(
+    store: Store<State?, Action>,
+    then: @escaping (Store<State, Action>) -> IfBuilder
+  ) -> _PathBuilder<EitherAB<If, Never>> where IfBuilder.Content == If 
 ```
 
 When the underlying state is non-`nil`, the `then` closure will be performed with a `Store` that

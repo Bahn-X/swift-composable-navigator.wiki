@@ -3,7 +3,7 @@
 Testing helper
 
 ``` swift
-struct GoToPathInvocation: Hashable
+struct GoToPathInvocation: Hashable 
 ```
 
 # Example

@@ -1,7 +1,7 @@
 # PathBuilders.EmptyBuilder
 
 ``` swift
-struct EmptyBuilder: PathBuilder
+struct EmptyBuilder: PathBuilder 
 ```
 
 ## Inheritance
@@ -13,5 +13,5 @@ struct EmptyBuilder: PathBuilder
 ### `build(pathElement:)`
 
 ``` swift
-public func build(pathElement: AnyScreen) -> Never?
+public func build(pathElement: AnyScreen) -> Never? 
 ```

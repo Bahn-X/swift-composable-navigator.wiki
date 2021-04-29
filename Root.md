@@ -3,7 +3,7 @@
 Root View of any ComposableNavigator driven application
 
 ``` swift
-public struct Root<Builder: PathBuilder>: View
+public struct Root<Builder: PathBuilder>: View 
 ```
 
 Embeds the content in a `NavigationView` and builds the navigation path, whenever it changes.
@@ -57,13 +57,20 @@ struct ExampleApp: App {
 ### `init(dataSource:navigator:pathBuilder:)`
 
 ``` swift
-public init(dataSource: Navigator.Datasource, navigator: Navigator, pathBuilder: Builder)
+public init(
+    dataSource: Navigator.Datasource,
+    navigator: Navigator,
+    pathBuilder: Builder
+  ) 
 ```
 
 ### `init(dataSource:pathBuilder:)`
 
 ``` swift
-init(dataSource: Navigator.Datasource, pathBuilder: Builder)
+init(
+    dataSource: Navigator.Datasource,
+    pathBuilder: Builder
+  ) 
 ```
 
 ## Properties
@@ -71,7 +78,7 @@ init(dataSource: Navigator.Datasource, pathBuilder: Builder)
 ### `body`
 
 ``` swift
-var body: some View
+public var body: some View 
 ```
 
 ## Methods
@@ -81,5 +88,5 @@ var body: some View
 Enable  logging function calls to the Navigator object and path changes.
 
 ``` swift
-func debug() -> Root
+func debug() -> Root 
 ```

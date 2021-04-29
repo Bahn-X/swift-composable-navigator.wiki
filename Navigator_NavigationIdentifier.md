@@ -1,7 +1,7 @@
 # Navigator.NavigationIdentifier
 
 ``` swift
-enum NavigationIdentifier
+enum NavigationIdentifier: Hashable 
 ```
 
 ## Inheritance
@@ -13,11 +13,11 @@ enum NavigationIdentifier
 ### `id`
 
 ``` swift
-case id(: ScreenID)
+case id(ScreenID)
 ```
 
 ### `screen`
 
 ``` swift
-case screen(: AnyScreen)
+case screen(AnyScreen)
 ```

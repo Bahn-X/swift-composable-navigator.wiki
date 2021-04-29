@@ -3,7 +3,7 @@
 Screen container view, taking care of push and sheet bindings.
 
 ``` swift
-public struct NavigationNode<Content: View, Successor: View>: View
+public struct NavigationNode<Content: View, Successor: View>: View 
 ```
 
 ## Inheritance
@@ -15,7 +15,11 @@ public struct NavigationNode<Content: View, Successor: View>: View
 ### `init(content:onAppear:buildSuccessor:)`
 
 ``` swift
-public init(content: Content, onAppear: @escaping (Bool) -> Void, buildSuccessor: @escaping (AnyScreen) -> Successor?)
+public init(
+    content: Content,
+    onAppear: @escaping (Bool) -> Void,
+    buildSuccessor: @escaping (AnyScreen) -> Successor?
+  ) 
 ```
 
 ## Properties
@@ -23,5 +27,5 @@ public init(content: Content, onAppear: @escaping (Bool) -> Void, buildSuccessor
 ### `body`
 
 ``` swift
-var body: some View
+public var body: some View 
 ```

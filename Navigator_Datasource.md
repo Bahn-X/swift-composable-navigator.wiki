@@ -3,7 +3,7 @@
 Observable Object exposing navigation path changes
 
 ``` swift
-class Datasource: ObservableObject
+class Datasource: ObservableObject 
 ```
 
 ## Inheritance
@@ -15,7 +15,10 @@ class Datasource: ObservableObject
 ### `init(path:screenID:)`
 
 ``` swift
-init(path: [IdentifiedScreen], screenID: @escaping () -> ScreenID = ScreenID.init)
+init(
+      path: [IdentifiedScreen],
+      screenID: @escaping () -> ScreenID = ScreenID.init
+    ) 
 ```
 
 ### `init(root:screenID:)`
@@ -23,7 +26,10 @@ init(path: [IdentifiedScreen], screenID: @escaping () -> ScreenID = ScreenID.ini
 Initialise a data source given a root screen.
 
 ``` swift
-convenience init<S: Screen>(root: S, screenID: @escaping () -> ScreenID = ScreenID.init)
+convenience init<S: Screen>(
+    root: S,
+    screenID: @escaping () -> ScreenID = ScreenID.init
+  ) 
 ```
 
 #### Parameters
@@ -36,7 +42,10 @@ convenience init<S: Screen>(root: S, screenID: @escaping () -> ScreenID = Screen
 Initialise a data source given a root screen.
 
 ``` swift
-convenience init(root: AnyScreen, screenID: @escaping () -> ScreenID = ScreenID.init)
+convenience init(
+    root: AnyScreen,
+    screenID: @escaping () -> ScreenID = ScreenID.init
+  ) 
 ```
 
 #### Parameters
@@ -49,7 +58,10 @@ convenience init(root: AnyScreen, screenID: @escaping () -> ScreenID = ScreenID.
 Initialise a data source given a navigation path.
 
 ``` swift
-convenience init(path: [AnyScreen], screenID: @escaping () -> ScreenID = ScreenID.init)
+convenience init(
+    path: [AnyScreen],
+    screenID: @escaping () -> ScreenID = ScreenID.init
+  ) 
 ```
 
 #### Parameters
@@ -62,13 +74,7 @@ convenience init(path: [AnyScreen], screenID: @escaping () -> ScreenID = ScreenI
 ### `path`
 
 ``` swift
-var path: PathUpdate
-```
-
-### `screenID`
-
-``` swift
-let screenID: () -> ScreenID
+@Published public var path: PathUpdate
 ```
 
 ## Methods
@@ -76,59 +82,53 @@ let screenID: () -> ScreenID
 ### `go(to:on:)`
 
 ``` swift
-func go(to successor: AnyScreen, on id: ScreenID)
+func go(to successor: AnyScreen, on id: ScreenID) 
 ```
 
 ### `go(to:on:)`
 
 ``` swift
-func go(to newPath: [AnyScreen], on id: ScreenID)
+func go(to newPath: [AnyScreen], on id: ScreenID) 
 ```
 
 ### `goBack(to:)`
 
 ``` swift
-func goBack(to id: ScreenID)
+func goBack(to id: ScreenID) 
 ```
 
 ### `replace(path:)`
 
 ``` swift
-func replace(path: [AnyScreen])
+func replace(path: [AnyScreen]) 
 ```
 
 ### `dismiss(id:)`
 
 ``` swift
-func dismiss(id: ScreenID)
+func dismiss(id: ScreenID) 
 ```
 
 ### `dismissSuccessor(of:)`
 
 ``` swift
-func dismissSuccessor(of id: ScreenID)
+func dismissSuccessor(of id: ScreenID) 
 ```
 
 ### `replaceContent(of:with:)`
 
 ``` swift
-func replaceContent(of id: ScreenID, with newContent: AnyScreen)
+func replaceContent(of id: ScreenID, with newContent: AnyScreen) 
 ```
 
 ### `replace(screen:with:)`
 
 ``` swift
-func replace(screen: AnyScreen, with newContent: AnyScreen)
+func replace(screen: AnyScreen, with newContent: AnyScreen) 
 ```
 
 ### `didAppear(id:)`
 
 ``` swift
-func didAppear(id: ScreenID)
-```
-
-### `update(path:)`
-
-``` swift
-private func update(path newValue: [IdentifiedScreen])
+func didAppear(id: ScreenID) 
 ```

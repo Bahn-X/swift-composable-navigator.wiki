@@ -3,7 +3,7 @@
 Facade type erasing the type of the underlying datasource
 
 ``` swift
-public struct Navigator
+public struct Navigator 
 ```
 
 ## Nested Type Aliases
@@ -41,7 +41,23 @@ typealias DismissSuccessorInvocation = DismissInvocation
 ### `init(path:go:goToOnScreen:goToPath:goToPathOnScreen:goBack:goBackToID:replace:dismiss:dismissScreen:dismissSuccessor:dismissSuccessorOfScreen:replaceContent:replaceScreen:didAppear:)`
 
 ``` swift
-public init(path: @escaping () -> PathUpdate, go: @escaping (AnyScreen, ScreenID) -> Void, goToOnScreen: @escaping (AnyScreen, AnyScreen) -> Void, goToPath: @escaping ([AnyScreen], ScreenID) -> Void, goToPathOnScreen: @escaping ([AnyScreen], AnyScreen) -> Void, goBack: @escaping (AnyScreen) -> Void, goBackToID: @escaping (ScreenID) -> Void, replace: @escaping ([AnyScreen]) -> Void, dismiss: @escaping (ScreenID) -> Void, dismissScreen: @escaping (AnyScreen) -> Void, dismissSuccessor: @escaping (ScreenID) -> Void, dismissSuccessorOfScreen: @escaping (AnyScreen) -> Void, replaceContent: @escaping (ScreenID, AnyScreen) -> Void, replaceScreen: @escaping (AnyScreen, AnyScreen) -> Void, didAppear: @escaping (ScreenID) -> Void)
+public init(
+    path: @escaping () -> PathUpdate,
+    go: @escaping (AnyScreen, ScreenID) -> Void,
+    goToOnScreen: @escaping (AnyScreen, AnyScreen) -> Void,
+    goToPath: @escaping ([AnyScreen], ScreenID) -> Void,
+    goToPathOnScreen: @escaping ([AnyScreen], AnyScreen) -> Void,
+    goBack: @escaping (AnyScreen) -> Void,
+    goBackToID: @escaping (ScreenID) -> Void,
+    replace: @escaping ([AnyScreen]) -> Void,
+    dismiss: @escaping (ScreenID) -> Void,
+    dismissScreen: @escaping (AnyScreen) -> Void,
+    dismissSuccessor: @escaping (ScreenID) -> Void,
+    dismissSuccessorOfScreen: @escaping (AnyScreen) -> Void,
+    replaceContent: @escaping (ScreenID, AnyScreen) -> Void,
+    replaceScreen: @escaping (AnyScreen, AnyScreen) -> Void,
+    didAppear: @escaping (ScreenID) -> Void
+  ) 
 ```
 
 ### `init(dataSource:)`
@@ -49,7 +65,7 @@ public init(path: @escaping () -> PathUpdate, go: @escaping (AnyScreen, ScreenID
 Initialises a Navigator wrapping a Datasource object
 
 ``` swift
-init(dataSource: Navigator.Datasource)
+init(dataSource: Navigator.Datasource) 
 ```
 
 #### Parameters
@@ -61,7 +77,7 @@ init(dataSource: Navigator.Datasource)
 ### `stub`
 
 ``` swift
-let stub
+static let stub 
 ```
 
 ## Methods
@@ -71,69 +87,99 @@ let stub
 Enable  logging received function calls and path changes.
 
 ``` swift
-func debug(log: @escaping (String) -> Void = { print($0) }, dumpPath: @escaping (PathUpdate) -> Void = { dump($0) }) -> Navigator
+func debug(
+    log: @escaping (String) -> Void = { print($0) },
+    dumpPath: @escaping (PathUpdate) -> Void = { dump($0) }
+  ) -> Navigator 
 ```
 
 ### `mock(path:go:goToOnScreen:goToPath:goToPathOnScreen:goBack:goBackToID:replace:dismiss:dismissScreen:dismissSuccessor:dismissSuccessorOfScreen:replaceContent:replaceScreen:didAppear:)`
 
 ``` swift
-static func mock(path: @escaping () -> PathUpdate = {
+static func mock(
+    path: @escaping () -> PathUpdate = {
       fatalError("path() unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, go: @escaping (AnyScreen, ScreenID) -> Void = { _, _ in
+    },
+    go: @escaping (AnyScreen, ScreenID) -> Void = { _, _ in
       fatalError("go(to:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, goToOnScreen: @escaping (AnyScreen, AnyScreen) -> Void = { _, _ in
+    },
+    goToOnScreen: @escaping (AnyScreen, AnyScreen) -> Void = { _, _ in
       fatalError("go(to:, on screen:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, goToPath: @escaping ([AnyScreen], ScreenID) -> Void = { _, _ in
+    },
+    goToPath: @escaping ([AnyScreen], ScreenID) -> Void = { _, _ in
       fatalError("goTo(path:, to:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, goToPathOnScreen: @escaping ([AnyScreen], AnyScreen) -> Void = { _, _ in
+    },
+    goToPathOnScreen: @escaping ([AnyScreen], AnyScreen) -> Void = { _, _ in
       fatalError("goTo(path:, to:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, goBack: @escaping (AnyScreen) -> Void = { _ in
+    },
+    goBack: @escaping (AnyScreen) -> Void = { _ in
       fatalError("goBack(to:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, goBackToID: @escaping (ScreenID) -> Void = { _ in
+    },
+    goBackToID: @escaping (ScreenID) -> Void = { _ in
       fatalError("goBack(to:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, replace: @escaping ([AnyScreen]) -> Void = { _ in
+    },
+    replace: @escaping ([AnyScreen]) -> Void = { _ in
       fatalError("replace(path:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, dismiss: @escaping (ScreenID) -> Void = { _ in
+    },
+    dismiss: @escaping (ScreenID) -> Void = { _ in
       fatalError("dismiss(id:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, dismissScreen: @escaping (AnyScreen) -> Void = { _ in
+    },
+    dismissScreen: @escaping (AnyScreen) -> Void = { _ in
       fatalError("dismiss(screen:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, dismissSuccessor: @escaping (ScreenID) -> Void = { _ in
+    },
+    dismissSuccessor: @escaping (ScreenID) -> Void = { _ in
       fatalError("dismissSuccessor(of:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, dismissSuccessorOfScreen: @escaping (AnyScreen) -> Void = { _ in
+    },
+    dismissSuccessorOfScreen: @escaping (AnyScreen) -> Void = { _ in
       fatalError("dismissSuccessor(of:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, replaceContent: @escaping (ScreenID, AnyScreen) -> Void = { _, _ in
+    },
+    replaceContent: @escaping (ScreenID, AnyScreen) -> Void = { _, _ in
         fatalError("replaceContent(of id:, with:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, replaceScreen: @escaping (AnyScreen, AnyScreen) -> Void = { _, _ in
+    },
+    replaceScreen: @escaping (AnyScreen, AnyScreen) -> Void = { _, _ in
       fatalError("replace(screen:, with:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, didAppear: @escaping (ScreenID) -> Void = { _ in
+    },
+    didAppear: @escaping (ScreenID) -> Void = { _ in
       fatalError("didAppear(id:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }) -> Navigator
+    }
+  ) -> Navigator 
 ```
 
 ### `mock(path:goToInvoked:goToPathInvoked:goBackToInvoked:replacePathInvoked:dismissInvoked:dismissSuccessorInvoked:replaceContentInvoked:replaceScreenInvoked:didAppearInvoked:)`
 
 ``` swift
-static func mock(path: @escaping () -> PathUpdate = {
+static func mock(
+    path: @escaping () -> PathUpdate = {
       fatalError("path() unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, goToInvoked: @escaping (Navigator.GoToInvocation) -> Void = { _ in
+    },
+    goToInvoked: @escaping (Navigator.GoToInvocation) -> Void = { _ in
       fatalError("go(to screen:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, goToPathInvoked: @escaping (Navigator.GoToPathInvocation) -> Void = { _ in
+    },
+    goToPathInvoked: @escaping (Navigator.GoToPathInvocation) -> Void = { _ in
       fatalError("go(to path:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, goBackToInvoked: @escaping (Navigator.GoBackToInvocation) -> Void = { _ in
+    },
+    goBackToInvoked: @escaping (Navigator.GoBackToInvocation) -> Void = { _ in
       fatalError("goBack(to:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, replacePathInvoked: @escaping (Navigator.ReplacePathInvocation) -> Void = { _ in
+    },
+    replacePathInvoked: @escaping (Navigator.ReplacePathInvocation) -> Void = { _ in
       fatalError("replace(path:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, dismissInvoked: @escaping (Navigator.DismissInvocation) -> Void = { _ in
+    },
+    dismissInvoked: @escaping (Navigator.DismissInvocation) -> Void = { _ in
       fatalError("dismiss(id:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, dismissSuccessorInvoked: @escaping (Navigator.DismissSuccessorInvocation) -> Void = { _ in
+    },
+    dismissSuccessorInvoked: @escaping (Navigator.DismissSuccessorInvocation) -> Void = { _ in
       fatalError("dismissSuccessor(of:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, replaceContentInvoked: @escaping (Navigator.ReplaceContentInvocation) -> Void = { _ in
+    },
+    replaceContentInvoked: @escaping (Navigator.ReplaceContentInvocation) -> Void = { _ in
         fatalError("replaceContent(of id:, with:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, replaceScreenInvoked: @escaping (Navigator.ReplaceScreenInvocation) -> Void = { _ in
+    },
+    replaceScreenInvoked: @escaping (Navigator.ReplaceScreenInvocation) -> Void = { _ in
       fatalError("replace(screen:, with:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }, didAppearInvoked: @escaping (Navigator.DidAppearInvocation) -> Void = { _ in
+    },
+    didAppearInvoked: @escaping (Navigator.DidAppearInvocation) -> Void = { _ in
       fatalError("didAppear(id:) unimplemented in stub. Make sure to wrap your application in a Root view or inject Navigator via .environment(\\.navigator, navigator) for testing purposes.")
-    }) -> Navigator
+    }
+  ) -> Navigator 
 ```
 
 ### `go(to:on:)`
@@ -141,7 +187,7 @@ static func mock(path: @escaping () -> PathUpdate = {
 Append a screen after a  given `ScreenID`.
 
 ``` swift
-public func go<S: Screen>(to screen: S, on id: ScreenID)
+public func go<S: Screen>(to screen: S, on id: ScreenID) 
 ```
 
 `go(to:, on:)` appends the given screen after the screen associated with the passed `ScreenID`. If you call `go(to:, on:)` for a `ScreenID` that is not associated with the last screen in the current navigation path, the navigation path after the `ScreenID` is replaced with `[screen]` and therefore cut off.
@@ -166,7 +212,7 @@ navigator.go(to: C(), on: 1)
 Append a screen after a  given `Screen`.
 
 ``` swift
-public func go<S: Screen, Parent: Screen>(to screen: S, on parent: Parent)
+public func go<S: Screen, Parent: Screen>(to screen: S, on parent: Parent) 
 ```
 
 `go(to:, on:)` appends the given screen after the last occurrence of the passed `Parent` screen object.
@@ -192,7 +238,7 @@ navigator.go(to: C(), on: B())
 Replace the path  after a given `ScreenID` with the passed path.
 
 ``` swift
-public func go(to path: [AnyScreen], on id: ScreenID)
+public func go(to path: [AnyScreen], on id: ScreenID) 
 ```
 
 `go(to:, on:)` appends the given path after the screen associated with the passed `ScreenID`. If you call `go(to:, on:)` for a `ScreenID` that is not associated with the last screen in the current navigation path, the navigation path after the `ScreenID` is replaced with `path` and potentially cut off.
@@ -222,7 +268,7 @@ navigator.go(
 Replace the path after the last occurrence of a given `Parent` with the passed path.
 
 ``` swift
-public func go<Parent: Screen>(to path: [AnyScreen], on parent: Parent)
+public func go<Parent: Screen>(to path: [AnyScreen], on parent: Parent) 
 ```
 
 `go(to:, on:)` appends the given path after the last occurrence of the passed `Parent` `Screen` object. If you call `go(to:, on:)` for a `Parent` screen that is not associated with the last screen in the current navigation path, the navigation path after the `ScreenID` is replaced with `path` and potentially cut off.
@@ -252,7 +298,7 @@ navigator.go(
 Go back to the last occurrence of the screen instance in the navigation path.
 
 ``` swift
-public func goBack<S: Screen>(to screen: S)
+public func goBack<S: Screen>(to screen: S) 
 ```
 
 `goBack(to:)` trims the navigation path to up to the last occurrence of the passed screen.
@@ -278,7 +324,7 @@ navigator.goBack(to: A())
 Go back to the specified `ScreenID` in the navigation path.
 
 ``` swift
-public func goBack(to id: ScreenID)
+public func goBack(to id: ScreenID) 
 ```
 
 `goBack(to:)` trims the navigation path to up to the last occurrence of the passed screen.
@@ -304,7 +350,7 @@ navigator.goBack(to: 0)
 Replace the current navigation path with a new navigation path.
 
 ``` swift
-public func replace(path: AnyScreen)
+public func replace(path: AnyScreen...) 
 ```
 
 **Example**
@@ -330,7 +376,7 @@ navigator.replace(
 Replace the current navigation path with a new navigation path.
 
 ``` swift
-public func replace(path: [AnyScreen])
+public func replace(path: [AnyScreen]) 
 ```
 
 `replace(path:)` checks if a prefix  of the new path was already part of the replaced navigation path and makes sure to keep the IDs and hasAppeared state intact.
@@ -361,7 +407,7 @@ navigator.replace(
 Removes the screen associated with the passed screenID from the navigation path.
 
 ``` swift
-public func dismiss(id: ScreenID)
+public func dismiss(id: ScreenID) 
 ```
 
 `dismiss(id:)` does not care take the screen's presentation style into account and cuts the navigation path up to the passed id.
@@ -387,7 +433,7 @@ navigator.dismiss(id: 2)
 Removes the last occurrence screen from the navigation path.
 
 ``` swift
-public func dismiss<S: Screen>(screen: S)
+public func dismiss<S: Screen>(screen: S) 
 ```
 
 `dismiss(screen:)` does not care take the screen's presentation style into account and cuts the navigation path up to the passed id.
@@ -413,7 +459,7 @@ navigator.dismiss(screen: C())
 Removes the screen successors from the navigation path.
 
 ``` swift
-public func dismissSuccessor(of id: ScreenID)
+public func dismissSuccessor(of id: ScreenID) 
 ```
 
 `dismissSuccessor(of id:)` does not care take the screen's presentation style into account and cuts the navigation path after the passed id.
@@ -439,7 +485,7 @@ navigator.dismissSuccessor(of id: 2)
 Removes successors of  the last occurrence of the passed screen from the navigation path.
 
 ``` swift
-public func dismissSuccessor<S: Screen>(of screen: S)
+public func dismissSuccessor<S: Screen>(of screen: S) 
 ```
 
 `dismissSuccessor(of screen:)` does not care take the screen's presentation style into account and cuts the navigation path after the passed id.
@@ -465,7 +511,7 @@ navigator.dismissSuccessor(of: C())
 Replace the `Screen` associated with an id with a new `Screen`
 
 ``` swift
-public func replaceContent<NewContent: Screen>(of id: ScreenID, with newContent: NewContent)
+public func replaceContent<NewContent: Screen>(of id: ScreenID, with newContent: NewContent) 
 ```
 
 `replaceContent(of id:, with:)` replaces the content associated with the passed `ScreenID` and will not assign a new `ScreenID` to the changed path element.
@@ -492,7 +538,10 @@ navigator.replaceContent(of: 0, with: E())
 Replace the last occurence of a `Screen` with a new `Screen`
 
 ``` swift
-public func replace<OldContent: Screen, NewContent: Screen>(screen: OldContent, with newContent: NewContent)
+public func replace<OldContent: Screen, NewContent: Screen>(
+    screen: OldContent,
+    with newContent: NewContent
+  ) 
 ```
 
 `replace(screen:, with:)` replaces the last occurence of the passed `Screen` with the passed newContent `Screen` and will not assign a new `ScreenID` to the changed path element.

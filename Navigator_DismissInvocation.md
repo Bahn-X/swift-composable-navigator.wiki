@@ -3,7 +3,7 @@
 Testing helper
 
 ``` swift
-struct DismissInvocation: Hashable
+struct DismissInvocation: Hashable 
 ```
 
 # Example

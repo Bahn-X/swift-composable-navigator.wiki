@@ -3,7 +3,7 @@
 Testing helper
 
 ``` swift
-struct ReplacePathInvocation: Hashable
+struct ReplacePathInvocation: Hashable 
 ```
 
 # Example

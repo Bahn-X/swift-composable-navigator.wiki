@@ -3,7 +3,7 @@
 Testing helper
 
 ``` swift
-struct ReplaceContentInvocation: Hashable
+struct ReplaceContentInvocation: Hashable 
 ```
 
 # Example

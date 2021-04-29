@@ -1,7 +1,11 @@
-# ScreenID
+# Extensions on ScreenID
 
-A unique identifier for Screens
+## Properties
+
+### `root`
+
+The ID of the root of any navigation path
 
 ``` swift
-public typealias ScreenID = UUID
+static let root = UUID(uuidString: "00000000-0000-0000-0000-000000000000")!
 ```

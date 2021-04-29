@@ -3,7 +3,7 @@
 Testing helper
 
 ``` swift
-struct DidAppearInvocation: Hashable
+struct DidAppearInvocation: Hashable 
 ```
 
 # Example

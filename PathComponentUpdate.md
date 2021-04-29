@@ -1,7 +1,7 @@
 # PathComponentUpdate
 
 ``` swift
-public struct PathComponentUpdate: Hashable
+public struct PathComponentUpdate: Hashable 
 ```
 
 ## Inheritance
@@ -13,7 +13,7 @@ public struct PathComponentUpdate: Hashable
 ### `init(previous:current:)`
 
 ``` swift
-public init(previous: IdentifiedScreen?, current: IdentifiedScreen?)
+public init(previous: IdentifiedScreen?, current: IdentifiedScreen?) 
 ```
 
 ## Properties
@@ -21,11 +21,11 @@ public init(previous: IdentifiedScreen?, current: IdentifiedScreen?)
 ### `previous`
 
 ``` swift
-let previous: IdentifiedScreen?
+public let previous: IdentifiedScreen?
 ```
 
 ### `current`
 
 ``` swift
-let current: IdentifiedScreen?
+public let current: IdentifiedScreen?
 ```
